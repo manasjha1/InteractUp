@@ -497,7 +497,6 @@ export const initialSchema = {
         onUpdate: "CASCADE",
       });
     }
-
   },
 
   async down({ context }: { context: QueryInterface }): Promise<void> {
