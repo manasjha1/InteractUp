@@ -4,6 +4,7 @@ import { corsMiddleware } from "./config/cors.js";
 import { securityMiddleware } from "./config/security.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFoundHandler } from "./middleware/notFound.js";
+import { authRoutes } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
@@ -11,6 +12,8 @@ app.disable("x-powered-by");
 app.use(securityMiddleware);
 app.use(corsMiddleware);
 app.use(express.json({ limit: "1mb" }));
+
+app.use("/api/v1/auth", authRoutes);
 
 app.get("/api/v1/health", async (_req, res) => {
   await sequelize.query("SELECT 1");
