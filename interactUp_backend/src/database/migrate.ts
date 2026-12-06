@@ -1,21 +1,24 @@
 import { Umzug, SequelizeStorage } from "umzug";
 import { sequelize } from "../config/database.js";
 import { initialSchema } from "./migrations/202612050001-initial-schema.js";
+import { renamePasswordColumn } from "./migrations/202612060001-rename-password-column.js";
 
 const migrator = new Umzug({
-  migrations: [initialSchema],
+  migrations: [initialSchema, renamePasswordColumn],
   context: sequelize.getQueryInterface(),
   storage: new SequelizeStorage({ sequelize }),
   logger: console,
 });
 
 try {
+  console.log("Migration database:", sequelize.getDatabaseName());
   await sequelize.authenticate();
   if (process.argv[2] === "down") {
     await migrator.down();
   } else {
     await migrator.up();
   }
+  console.log("Executed migrations:", await migrator.executed());
 } finally {
   await sequelize.close();
 }
