@@ -1,16 +1,23 @@
-import {
-  DataTypes,
-  Model,
-  type Optional,
-} from "sequelize";
+import { DataTypes } from "sequelize";
+import type { Model as SequelizeModel, Optional } from "sequelize";
+
 import { sequelize } from "../config/database.js";
 
-type BaseFields = { id: string; createdAt: Date; updatedAt: Date };
+type BaseFields = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 type Create<T extends BaseFields, K extends keyof T = never> = Optional<
   T,
   "id" | "createdAt" | "updatedAt" | K
 >;
-type DefinedModel<T extends BaseFields, K extends keyof T = never> = Model<T, Create<T, K>>;
+
+type DefinedModel<
+  T extends BaseFields,
+  K extends keyof T = never,
+> = SequelizeModel<T, Create<T, K>>;
 
 export interface UserFields extends BaseFields {
   name: string;
@@ -88,7 +95,11 @@ export interface ApplicationFields extends BaseFields {
   email: string;
   phoneNumber: string | null;
   institution: string | null;
-  applicationType: "Membership" | "Core Committee" | "Volunteer" | "Partnership";
+  applicationType:
+    | "Membership"
+    | "Core Committee"
+    | "Volunteer"
+    | "Partnership";
   answers: Record<string, unknown>;
   status: "pending" | "under_review" | "approved" | "rejected";
   reviewedBy: string | null;
@@ -145,51 +156,129 @@ export interface EmailVerificationTokenFields extends BaseFields {
 }
 
 function tableOptions(tableName: string) {
-  return { tableName, underscored: true, timestamps: true, freezeTableName: true };
+  return {
+    tableName,
+    underscored: true,
+    timestamps: true,
+    freezeTableName: true,
+  };
 }
 
 function baseAttributes() {
   return {
-    id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
-    createdAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
-    updatedAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    createdAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
+    },
+    updatedAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
+    },
   };
 }
 
-export const User = sequelize.define<DefinedModel<UserFields, "emailVerifiedAt" | "isActive" | "role">, Create<UserFields, "emailVerifiedAt" | "isActive" | "role">>(
+export const User = sequelize.define<
+  DefinedModel<UserFields, "emailVerifiedAt" | "isActive" | "role">,
+  Create<UserFields, "emailVerifiedAt" | "isActive" | "role">
+>(
   "User",
   {
     ...baseAttributes(),
     name: { type: DataTypes.STRING(120), allowNull: false },
-    email: { type: DataTypes.STRING(254), allowNull: false, unique: true, validate: { isEmail: true } },
+    email: {
+      type: DataTypes.STRING(254),
+      allowNull: false,
+      unique: true,
+      validate: { isEmail: true },
+    },
     password: { type: DataTypes.STRING(255), allowNull: false },
-    role: { type: DataTypes.ENUM("member", "admin", "super_admin"), allowNull: false, defaultValue: "member" },
+    role: {
+      type: DataTypes.ENUM("member", "admin", "super_admin"),
+      allowNull: false,
+      defaultValue: "member",
+    },
     isActive: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
-    emailVerifiedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
+    emailVerifiedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      defaultValue: null,
+    },
   },
   tableOptions("users"),
 );
 
 export const MemberProfile = sequelize.define<
-  DefinedModel<MemberProfileFields, "profileImage" | "phoneNumber" | "institution" | "course" | "academicYear" | "bio" | "linkedinUrl">,
-  Create<MemberProfileFields, "profileImage" | "phoneNumber" | "institution" | "course" | "academicYear" | "bio" | "linkedinUrl">
+  DefinedModel<
+    MemberProfileFields,
+    | "profileImage"
+    | "phoneNumber"
+    | "institution"
+    | "course"
+    | "academicYear"
+    | "bio"
+    | "linkedinUrl"
+  >,
+  Create<
+    MemberProfileFields,
+    | "profileImage"
+    | "phoneNumber"
+    | "institution"
+    | "course"
+    | "academicYear"
+    | "bio"
+    | "linkedinUrl"
+  >
 >(
   "MemberProfile",
   {
     ...baseAttributes(),
     userId: { type: DataTypes.UUID, allowNull: false, unique: true },
-    profileImage: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
-    phoneNumber: { type: DataTypes.STRING(32), allowNull: true, defaultValue: null },
-    institution: { type: DataTypes.STRING(180), allowNull: true, defaultValue: null },
-    course: { type: DataTypes.STRING(180), allowNull: true, defaultValue: null },
-    academicYear: { type: DataTypes.STRING(40), allowNull: true, defaultValue: null },
+    profileImage: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    phoneNumber: {
+      type: DataTypes.STRING(32),
+      allowNull: true,
+      defaultValue: null,
+    },
+    institution: {
+      type: DataTypes.STRING(180),
+      allowNull: true,
+      defaultValue: null,
+    },
+    course: {
+      type: DataTypes.STRING(180),
+      allowNull: true,
+      defaultValue: null,
+    },
+    academicYear: {
+      type: DataTypes.STRING(40),
+      allowNull: true,
+      defaultValue: null,
+    },
     bio: { type: DataTypes.TEXT, allowNull: true, defaultValue: null },
-    linkedinUrl: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
+    linkedinUrl: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
   },
   tableOptions("member_profiles"),
 );
 
-export const Initiative = sequelize.define<DefinedModel<InitiativeFields, "thumbnail" | "status">, Create<InitiativeFields, "thumbnail" | "status">>(
+export const Initiative = sequelize.define<
+  DefinedModel<InitiativeFields, "thumbnail" | "status">,
+  Create<InitiativeFields, "thumbnail" | "status">
+>(
   "Initiative",
   {
     ...baseAttributes(),
@@ -197,13 +286,30 @@ export const Initiative = sequelize.define<DefinedModel<InitiativeFields, "thumb
     slug: { type: DataTypes.STRING(200), allowNull: false, unique: true },
     description: { type: DataTypes.TEXT, allowNull: false },
     category: { type: DataTypes.STRING(100), allowNull: false },
-    thumbnail: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
-    status: { type: DataTypes.ENUM("draft", "published"), allowNull: false, defaultValue: "draft" },
+    thumbnail: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    status: {
+      type: DataTypes.ENUM("draft", "published"),
+      allowNull: false,
+      defaultValue: "draft",
+    },
   },
   tableOptions("initiatives"),
 );
 
-export const Event = sequelize.define<DefinedModel<EventFields, "location" | "registrationDeadline" | "thumbnail" | "capacity" | "status">, Create<EventFields, "location" | "registrationDeadline" | "thumbnail" | "capacity" | "status">>(
+export const Event = sequelize.define<
+  DefinedModel<
+    EventFields,
+    "location" | "registrationDeadline" | "thumbnail" | "capacity" | "status"
+  >,
+  Create<
+    EventFields,
+    "location" | "registrationDeadline" | "thumbnail" | "capacity" | "status"
+  >
+>(
   "Event",
   {
     ...baseAttributes(),
@@ -211,138 +317,397 @@ export const Event = sequelize.define<DefinedModel<EventFields, "location" | "re
     slug: { type: DataTypes.STRING(200), allowNull: false, unique: true },
     description: { type: DataTypes.TEXT, allowNull: false },
     eventType: { type: DataTypes.ENUM("online", "offline"), allowNull: false },
-    location: { type: DataTypes.STRING(255), allowNull: true, defaultValue: null },
+    location: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      defaultValue: null,
+    },
     startDate: { type: DataTypes.DATE, allowNull: false },
     endDate: { type: DataTypes.DATE, allowNull: false },
-    registrationDeadline: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
-    thumbnail: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
-    capacity: { type: DataTypes.INTEGER.UNSIGNED, allowNull: true, defaultValue: null },
-    status: { type: DataTypes.ENUM("draft", "published", "completed", "cancelled"), allowNull: false, defaultValue: "draft" },
+    registrationDeadline: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      defaultValue: null,
+    },
+    thumbnail: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    capacity: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: true,
+      defaultValue: null,
+    },
+    status: {
+      type: DataTypes.ENUM("draft", "published", "completed", "cancelled"),
+      allowNull: false,
+      defaultValue: "draft",
+    },
   },
-  { ...tableOptions("events"), indexes: [{ fields: ["status", "start_date"] }, { fields: ["registration_deadline"] }] },
+  {
+    ...tableOptions("events"),
+    indexes: [
+      { fields: ["status", "start_date"] },
+      { fields: ["registration_deadline"] },
+    ],
+  },
 );
 
-export const EventRegistration = sequelize.define<DefinedModel<EventRegistrationFields, "registrationStatus" | "registeredAt">, Create<EventRegistrationFields, "registrationStatus" | "registeredAt">>(
+export const EventRegistration = sequelize.define<
+  DefinedModel<EventRegistrationFields, "registrationStatus" | "registeredAt">,
+  Create<EventRegistrationFields, "registrationStatus" | "registeredAt">
+>(
   "EventRegistration",
   {
     ...baseAttributes(),
     userId: { type: DataTypes.UUID, allowNull: false },
     eventId: { type: DataTypes.UUID, allowNull: false },
-    registrationStatus: { type: DataTypes.ENUM("registered", "cancelled", "attended"), allowNull: false, defaultValue: "registered" },
-    registeredAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+    registrationStatus: {
+      type: DataTypes.ENUM("registered", "cancelled", "attended"),
+      allowNull: false,
+      defaultValue: "registered",
+    },
+    registeredAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
+    },
   },
-  { ...tableOptions("event_registrations"), indexes: [{ unique: true, fields: ["user_id", "event_id"], name: "event_registrations_user_event_uq" }, { fields: ["event_id", "registration_status"] }] },
+  {
+    ...tableOptions("event_registrations"),
+    indexes: [
+      {
+        unique: true,
+        fields: ["user_id", "event_id"],
+        name: "event_registrations_user_event_uq",
+      },
+      { fields: ["event_id", "registration_status"] },
+    ],
+  },
 );
 
-export const Experience = sequelize.define<DefinedModel<ExperienceFields, "image" | "eventDate" | "status">, Create<ExperienceFields, "image" | "eventDate" | "status">>(
+export const Experience = sequelize.define<
+  DefinedModel<ExperienceFields, "image" | "eventDate" | "status">,
+  Create<ExperienceFields, "image" | "eventDate" | "status">
+>(
   "Experience",
   {
     ...baseAttributes(),
     title: { type: DataTypes.STRING(180), allowNull: false },
     description: { type: DataTypes.TEXT, allowNull: false },
     category: { type: DataTypes.STRING(100), allowNull: false },
-    image: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
+    image: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
     eventDate: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
-    status: { type: DataTypes.ENUM("draft", "published", "completed"), allowNull: false, defaultValue: "draft" },
+    status: {
+      type: DataTypes.ENUM("draft", "published", "completed"),
+      allowNull: false,
+      defaultValue: "draft",
+    },
   },
-  { ...tableOptions("experiences"), indexes: [{ fields: ["status", "event_date"] }] },
+  {
+    ...tableOptions("experiences"),
+    indexes: [{ fields: ["status", "event_date"] }],
+  },
 );
 
-export const Certificate = sequelize.define<DefinedModel<CertificateFields, "fileUrl" | "verificationStatus">, Create<CertificateFields, "fileUrl" | "verificationStatus">>(
+export const Certificate = sequelize.define<
+  DefinedModel<CertificateFields, "fileUrl" | "verificationStatus">,
+  Create<CertificateFields, "fileUrl" | "verificationStatus">
+>(
   "Certificate",
   {
     ...baseAttributes(),
     userId: { type: DataTypes.UUID, allowNull: false },
     title: { type: DataTypes.STRING(180), allowNull: false },
-    certificateNumber: { type: DataTypes.STRING(100), allowNull: false, unique: true },
+    certificateNumber: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+      unique: true,
+    },
     certificateType: { type: DataTypes.STRING(100), allowNull: false },
     issueDate: { type: DataTypes.DATEONLY, allowNull: false },
-    fileUrl: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
-    verificationStatus: { type: DataTypes.ENUM("valid", "revoked"), allowNull: false, defaultValue: "valid" },
+    fileUrl: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    verificationStatus: {
+      type: DataTypes.ENUM("valid", "revoked"),
+      allowNull: false,
+      defaultValue: "valid",
+    },
   },
-  { ...tableOptions("certificates"), indexes: [{ fields: ["user_id", "issue_date"] }] },
+  {
+    ...tableOptions("certificates"),
+    indexes: [{ fields: ["user_id", "issue_date"] }],
+  },
 );
 
-export const Announcement = sequelize.define<DefinedModel<AnnouncementFields, "thumbnail" | "publishedAt" | "status">, Create<AnnouncementFields, "thumbnail" | "publishedAt" | "status">>(
+export const Announcement = sequelize.define<
+  DefinedModel<AnnouncementFields, "thumbnail" | "publishedAt" | "status">,
+  Create<AnnouncementFields, "thumbnail" | "publishedAt" | "status">
+>(
   "Announcement",
   {
     ...baseAttributes(),
     title: { type: DataTypes.STRING(180), allowNull: false },
     slug: { type: DataTypes.STRING(200), allowNull: false, unique: true },
     content: { type: DataTypes.TEXT("long"), allowNull: false },
-    thumbnail: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
+    thumbnail: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
     publishedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
-    status: { type: DataTypes.ENUM("draft", "published"), allowNull: false, defaultValue: "draft" },
+    status: {
+      type: DataTypes.ENUM("draft", "published"),
+      allowNull: false,
+      defaultValue: "draft",
+    },
   },
-  { ...tableOptions("announcements"), indexes: [{ fields: ["status", "published_at"] }] },
+  {
+    ...tableOptions("announcements"),
+    indexes: [{ fields: ["status", "published_at"] }],
+  },
 );
 
-export const Application = sequelize.define<DefinedModel<ApplicationFields, "applicantUserId" | "phoneNumber" | "institution" | "answers" | "status" | "reviewedBy" | "reviewedAt">, Create<ApplicationFields, "applicantUserId" | "phoneNumber" | "institution" | "answers" | "status" | "reviewedBy" | "reviewedAt">>(
+export const Application = sequelize.define<
+  DefinedModel<
+    ApplicationFields,
+    | "applicantUserId"
+    | "phoneNumber"
+    | "institution"
+    | "answers"
+    | "status"
+    | "reviewedBy"
+    | "reviewedAt"
+  >,
+  Create<
+    ApplicationFields,
+    | "applicantUserId"
+    | "phoneNumber"
+    | "institution"
+    | "answers"
+    | "status"
+    | "reviewedBy"
+    | "reviewedAt"
+  >
+>(
   "Application",
   {
     ...baseAttributes(),
-    applicantUserId: { type: DataTypes.UUID, allowNull: true, defaultValue: null },
+    applicantUserId: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      defaultValue: null,
+    },
     applicantName: { type: DataTypes.STRING(120), allowNull: false },
-    email: { type: DataTypes.STRING(254), allowNull: false, validate: { isEmail: true } },
-    phoneNumber: { type: DataTypes.STRING(32), allowNull: true, defaultValue: null },
-    institution: { type: DataTypes.STRING(180), allowNull: true, defaultValue: null },
-    applicationType: { type: DataTypes.ENUM("Membership", "Core Committee", "Volunteer", "Partnership"), allowNull: false },
+    email: {
+      type: DataTypes.STRING(254),
+      allowNull: false,
+      validate: { isEmail: true },
+    },
+    phoneNumber: {
+      type: DataTypes.STRING(32),
+      allowNull: true,
+      defaultValue: null,
+    },
+    institution: {
+      type: DataTypes.STRING(180),
+      allowNull: true,
+      defaultValue: null,
+    },
+    applicationType: {
+      type: DataTypes.ENUM(
+        "Membership",
+        "Core Committee",
+        "Volunteer",
+        "Partnership",
+      ),
+      allowNull: false,
+    },
     answers: { type: DataTypes.JSON, allowNull: false, defaultValue: {} },
-    status: { type: DataTypes.ENUM("pending", "under_review", "approved", "rejected"), allowNull: false, defaultValue: "pending" },
+    status: {
+      type: DataTypes.ENUM("pending", "under_review", "approved", "rejected"),
+      allowNull: false,
+      defaultValue: "pending",
+    },
     reviewedBy: { type: DataTypes.UUID, allowNull: true, defaultValue: null },
     reviewedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
   },
-  { ...tableOptions("applications"), indexes: [{ fields: ["status", "application_type", "created_at"] }, { fields: ["email", "application_type", "status"] }] },
+  {
+    ...tableOptions("applications"),
+    indexes: [
+      { fields: ["status", "application_type", "created_at"] },
+      { fields: ["email", "application_type", "status"] },
+    ],
+  },
 );
 
-export const TeamMember = sequelize.define<DefinedModel<TeamMemberFields, "department" | "profileImage" | "bio" | "linkedinUrl" | "displayOrder" | "status">, Create<TeamMemberFields, "department" | "profileImage" | "bio" | "linkedinUrl" | "displayOrder" | "status">>(
+export const TeamMember = sequelize.define<
+  DefinedModel<
+    TeamMemberFields,
+    | "department"
+    | "profileImage"
+    | "bio"
+    | "linkedinUrl"
+    | "displayOrder"
+    | "status"
+  >,
+  Create<
+    TeamMemberFields,
+    | "department"
+    | "profileImage"
+    | "bio"
+    | "linkedinUrl"
+    | "displayOrder"
+    | "status"
+  >
+>(
   "TeamMember",
   {
     ...baseAttributes(),
     name: { type: DataTypes.STRING(120), allowNull: false },
     designation: { type: DataTypes.STRING(120), allowNull: false },
-    department: { type: DataTypes.STRING(120), allowNull: true, defaultValue: null },
-    profileImage: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
+    department: {
+      type: DataTypes.STRING(120),
+      allowNull: true,
+      defaultValue: null,
+    },
+    profileImage: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
     bio: { type: DataTypes.TEXT, allowNull: true, defaultValue: null },
-    linkedinUrl: { type: DataTypes.STRING(2048), allowNull: true, defaultValue: null },
-    displayOrder: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },
-    status: { type: DataTypes.ENUM("active", "inactive"), allowNull: false, defaultValue: "active" },
+    linkedinUrl: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    displayOrder: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    status: {
+      type: DataTypes.ENUM("active", "inactive"),
+      allowNull: false,
+      defaultValue: "active",
+    },
   },
-  { ...tableOptions("team_members"), indexes: [{ fields: ["status", "display_order"] }] },
+  {
+    ...tableOptions("team_members"),
+    indexes: [{ fields: ["status", "display_order"] }],
+  },
 );
 
-export const PartnerInquiry = sequelize.define<DefinedModel<PartnerInquiryFields, "status">, Create<PartnerInquiryFields, "status">>(
+export const PartnerInquiry = sequelize.define<
+  DefinedModel<PartnerInquiryFields, "status">,
+  Create<PartnerInquiryFields, "status">
+>(
   "PartnerInquiry",
   {
     ...baseAttributes(),
     name: { type: DataTypes.STRING(120), allowNull: false },
-    email: { type: DataTypes.STRING(254), allowNull: false, validate: { isEmail: true } },
+    email: {
+      type: DataTypes.STRING(254),
+      allowNull: false,
+      validate: { isEmail: true },
+    },
     organization: { type: DataTypes.STRING(180), allowNull: false },
     subject: { type: DataTypes.STRING(180), allowNull: false },
     message: { type: DataTypes.TEXT, allowNull: false },
-    status: { type: DataTypes.ENUM("new", "in_review", "responded", "closed"), allowNull: false, defaultValue: "new" },
+    status: {
+      type: DataTypes.ENUM("new", "in_review", "responded", "closed"),
+      allowNull: false,
+      defaultValue: "new",
+    },
   },
-  { ...tableOptions("partner_inquiries"), indexes: [{ fields: ["status", "created_at"] }] },
+  {
+    ...tableOptions("partner_inquiries"),
+    indexes: [{ fields: ["status", "created_at"] }],
+  },
 );
 
-export const AuditLog = sequelize.define<Model<AuditLogFields, Optional<AuditLogFields, "id" | "createdAt" | "userId" | "entityId" | "metadata" | "ipAddress">>, Optional<AuditLogFields, "id" | "createdAt" | "userId" | "entityId" | "metadata" | "ipAddress">>(
+export const AuditLog = sequelize.define<
+  SequelizeModel<
+    AuditLogFields,
+    Optional<
+      AuditLogFields,
+      "id" | "createdAt" | "userId" | "entityId" | "metadata" | "ipAddress"
+    >
+  >,
+  Optional<
+    AuditLogFields,
+    "id" | "createdAt" | "userId" | "entityId" | "metadata" | "ipAddress"
+  >
+>(
   "AuditLog",
   {
-    id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
-    userId: { type: DataTypes.UUID, allowNull: true, defaultValue: null },
-    action: { type: DataTypes.STRING(100), allowNull: false },
-    entity: { type: DataTypes.STRING(100), allowNull: false },
-    entityId: { type: DataTypes.STRING(100), allowNull: true, defaultValue: null },
-    metadata: { type: DataTypes.JSON, allowNull: true, defaultValue: null },
-    ipAddress: { type: DataTypes.STRING(45), allowNull: true, defaultValue: null },
-    createdAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    userId: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      defaultValue: null,
+    },
+    action: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+    },
+    entity: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+    },
+    entityId: {
+      type: DataTypes.STRING(100),
+      allowNull: true,
+      defaultValue: null,
+    },
+    metadata: {
+      type: DataTypes.JSON,
+      allowNull: true,
+      defaultValue: null,
+    },
+    ipAddress: {
+      type: DataTypes.STRING(45),
+      allowNull: true,
+      defaultValue: null,
+    },
+    createdAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
+    },
   },
-  { ...tableOptions("audit_logs"), timestamps: false, indexes: [{ fields: ["user_id", "created_at"] }, { fields: ["entity", "entity_id"] }, { fields: ["created_at"] }] },
+  {
+    ...tableOptions("audit_logs"),
+    timestamps: false,
+    indexes: [
+      { fields: ["user_id", "created_at"] },
+      { fields: ["entity", "entity_id"] },
+      { fields: ["created_at"] },
+    ],
+  },
 );
-
 export const RefreshToken = sequelize.define<
-  DefinedModel<RefreshTokenFields, "revokedAt" | "replacedByTokenId" | "userAgent" | "ipAddress">,
-  Create<RefreshTokenFields, "revokedAt" | "replacedByTokenId" | "userAgent" | "ipAddress">
+  DefinedModel<
+    RefreshTokenFields,
+    "revokedAt" | "replacedByTokenId" | "userAgent" | "ipAddress"
+  >,
+  Create<
+    RefreshTokenFields,
+    "revokedAt" | "replacedByTokenId" | "userAgent" | "ipAddress"
+  >
 >(
   "RefreshToken",
   {
@@ -351,11 +716,29 @@ export const RefreshToken = sequelize.define<
     tokenHash: { type: DataTypes.STRING(255), allowNull: false, unique: true },
     expiresAt: { type: DataTypes.DATE, allowNull: false },
     revokedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
-    replacedByTokenId: { type: DataTypes.UUID, allowNull: true, defaultValue: null },
-    userAgent: { type: DataTypes.STRING(512), allowNull: true, defaultValue: null },
-    ipAddress: { type: DataTypes.STRING(45), allowNull: true, defaultValue: null },
+    replacedByTokenId: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      defaultValue: null,
+    },
+    userAgent: {
+      type: DataTypes.STRING(512),
+      allowNull: true,
+      defaultValue: null,
+    },
+    ipAddress: {
+      type: DataTypes.STRING(45),
+      allowNull: true,
+      defaultValue: null,
+    },
   },
-  { ...tableOptions("refresh_tokens"), indexes: [{ fields: ["user_id", "expires_at"] }, { fields: ["revoked_at"] }] },
+  {
+    ...tableOptions("refresh_tokens"),
+    indexes: [
+      { fields: ["user_id", "expires_at"] },
+      { fields: ["revoked_at"] },
+    ],
+  },
 );
 
 export const PasswordResetToken = sequelize.define<
@@ -370,7 +753,13 @@ export const PasswordResetToken = sequelize.define<
     expiresAt: { type: DataTypes.DATE, allowNull: false },
     usedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
   },
-  { ...tableOptions("password_reset_tokens"), indexes: [{ fields: ["user_id", "expires_at"] }, { fields: ["used_at", "expires_at"] }] },
+  {
+    ...tableOptions("password_reset_tokens"),
+    indexes: [
+      { fields: ["user_id", "expires_at"] },
+      { fields: ["used_at", "expires_at"] },
+    ],
+  },
 );
 
 export const EmailVerificationToken = sequelize.define<
@@ -385,7 +774,13 @@ export const EmailVerificationToken = sequelize.define<
     expiresAt: { type: DataTypes.DATE, allowNull: false },
     usedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
   },
-  { ...tableOptions("email_verification_tokens"), indexes: [{ fields: ["user_id", "expires_at"] }, { fields: ["used_at", "expires_at"] }] },
+  {
+    ...tableOptions("email_verification_tokens"),
+    indexes: [
+      { fields: ["user_id", "expires_at"] },
+      { fields: ["used_at", "expires_at"] },
+    ],
+  },
 );
 
 let associationsInitialized = false;
@@ -393,29 +788,87 @@ let associationsInitialized = false;
 export function initializeAssociations(): void {
   if (associationsInitialized) return;
 
-  User.hasOne(MemberProfile, { as: "profile", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  User.hasOne(MemberProfile, {
+    as: "profile",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   MemberProfile.belongsTo(User, { as: "user", foreignKey: "userId" });
 
-  User.hasMany(EventRegistration, { as: "eventRegistrations", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  User.hasMany(EventRegistration, {
+    as: "eventRegistrations",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   EventRegistration.belongsTo(User, { as: "user", foreignKey: "userId" });
-  Event.hasMany(EventRegistration, { as: "registrations", foreignKey: "eventId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  Event.hasMany(EventRegistration, {
+    as: "registrations",
+    foreignKey: "eventId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   EventRegistration.belongsTo(Event, { as: "event", foreignKey: "eventId" });
 
-  User.hasMany(Certificate, { as: "certificates", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  User.hasMany(Certificate, {
+    as: "certificates",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   Certificate.belongsTo(User, { as: "user", foreignKey: "userId" });
-  User.hasMany(AuditLog, { as: "auditLogs", foreignKey: "userId", onDelete: "SET NULL", onUpdate: "CASCADE" });
+  User.hasMany(AuditLog, {
+    as: "auditLogs",
+    foreignKey: "userId",
+    onDelete: "SET NULL",
+    onUpdate: "CASCADE",
+  });
   AuditLog.belongsTo(User, { as: "actor", foreignKey: "userId" });
-  User.hasMany(Application, { as: "applications", foreignKey: "applicantUserId", onDelete: "SET NULL", onUpdate: "CASCADE" });
-  Application.belongsTo(User, { as: "applicant", foreignKey: "applicantUserId" });
-  User.hasMany(Application, { as: "applicationsReviewed", foreignKey: "reviewedBy", onDelete: "SET NULL", onUpdate: "CASCADE" });
+  User.hasMany(Application, {
+    as: "applications",
+    foreignKey: "applicantUserId",
+    onDelete: "SET NULL",
+    onUpdate: "CASCADE",
+  });
+  Application.belongsTo(User, {
+    as: "applicant",
+    foreignKey: "applicantUserId",
+  });
+  User.hasMany(Application, {
+    as: "applicationsReviewed",
+    foreignKey: "reviewedBy",
+    onDelete: "SET NULL",
+    onUpdate: "CASCADE",
+  });
   Application.belongsTo(User, { as: "reviewer", foreignKey: "reviewedBy" });
 
-  User.hasMany(RefreshToken, { as: "refreshTokens", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  User.hasMany(RefreshToken, {
+    as: "refreshTokens",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   RefreshToken.belongsTo(User, { as: "user", foreignKey: "userId" });
-  RefreshToken.belongsTo(RefreshToken, { as: "replacedBy", foreignKey: "replacedByTokenId", onDelete: "SET NULL", onUpdate: "CASCADE" });
-  User.hasMany(PasswordResetToken, { as: "passwordResetTokens", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  RefreshToken.belongsTo(RefreshToken, {
+    as: "replacedBy",
+    foreignKey: "replacedByTokenId",
+    onDelete: "SET NULL",
+    onUpdate: "CASCADE",
+  });
+  User.hasMany(PasswordResetToken, {
+    as: "passwordResetTokens",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   PasswordResetToken.belongsTo(User, { as: "user", foreignKey: "userId" });
-  User.hasMany(EmailVerificationToken, { as: "emailVerificationTokens", foreignKey: "userId", onDelete: "RESTRICT", onUpdate: "CASCADE" });
+  User.hasMany(EmailVerificationToken, {
+    as: "emailVerificationTokens",
+    foreignKey: "userId",
+    onDelete: "RESTRICT",
+    onUpdate: "CASCADE",
+  });
   EmailVerificationToken.belongsTo(User, { as: "user", foreignKey: "userId" });
 
   associationsInitialized = true;
@@ -440,4 +893,3 @@ export const models = {
   PasswordResetToken,
   EmailVerificationToken,
 } as const;
-
