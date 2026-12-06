@@ -10,12 +10,18 @@ export const sequelize = new Sequelize(
     port: env.DB_PORT,
     dialect: "mysql",
     logging: false,
+
+    dialectOptions: {
+      allowPublicKeyRetrieval: true,
+    },
+
     pool: {
       max: 10,
       min: 0,
       acquire: 30_000,
       idle: 10_000,
     },
+
     define: {
       timestamps: true,
       underscored: true,
