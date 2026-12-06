@@ -2,6 +2,7 @@ import { DataTypes } from "sequelize";
 import type { Model as SequelizeModel, Optional } from "sequelize";
 
 import { sequelize } from "../config/database.js";
+import { USER_ROLES, type UserRole } from "../types/role.js";
 
 type BaseFields = {
   id: string;
@@ -23,7 +24,7 @@ export interface UserFields extends BaseFields {
   name: string;
   email: string;
   passwordHash: string;
-  role: "member" | "admin" | "super_admin";
+  role: UserRole;
   isActive: boolean;
   emailVerifiedAt: Date | null;
 }
@@ -204,7 +205,7 @@ export const User = sequelize.define<
       field: "password_hash",
     },
     role: {
-      type: DataTypes.ENUM("member", "admin", "super_admin"),
+      type: DataTypes.ENUM(...USER_ROLES),
       allowNull: false,
       defaultValue: "member",
     },
