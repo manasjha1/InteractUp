@@ -1,5 +1,5 @@
-import { DataTypes, type QueryInterface, type Sequelize } from "sequelize";
-
+import { DataTypes } from "sequelize";
+import type { QueryInterface } from "sequelize";
 const id = { type: DataTypes.UUID, allowNull: false, primaryKey: true };
 const created_at = {
   type: DataTypes.DATE,
@@ -498,13 +498,6 @@ export const initialSchema = {
       });
     }
 
-    console.info("Running initial schema migration...");
-
-    console.info("Database:", await context.sequelize?.getDatabaseName());
-
-    // Keep your existing table creation code here.
-
-    console.info("Initial schema migration completed.");
   },
 
   async down({ context }: { context: QueryInterface }): Promise<void> {
@@ -525,9 +518,7 @@ export const initialSchema = {
       "member_profiles",
       "users",
     ]) {
-      await context.dropTable(tableName, { cascade: true });
+      await context.dropTable(tableName);
     }
   },
 };
-
-export type InitialMigrationDatabase = Sequelize;
