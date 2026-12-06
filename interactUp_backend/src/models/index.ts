@@ -22,7 +22,7 @@ type DefinedModel<
 export interface UserFields extends BaseFields {
   name: string;
   email: string;
-  password: string;
+  passwordHash: string;
   role: "member" | "admin" | "super_admin";
   isActive: boolean;
   emailVerifiedAt: Date | null;
@@ -198,7 +198,11 @@ export const User = sequelize.define<
       unique: true,
       validate: { isEmail: true },
     },
-    password: { type: DataTypes.STRING(255), allowNull: false },
+    passwordHash: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      field: "password_hash",
+    },
     role: {
       type: DataTypes.ENUM("member", "admin", "super_admin"),
       allowNull: false,
