@@ -1,5 +1,13 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
+
+dotenv.config({ path: fileURLToPath(new URL("../../.env", import.meta.url)) });
+
+const optionalEnvString = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().optional(),
+);
 
 const envSchema = z.object({
   NODE_ENV: z
@@ -25,6 +33,29 @@ const envSchema = z.object({
     .min(60)
     .max(3600)
     .default(900),
+  AUTH_COOKIE_SAME_SITE: z.enum(["strict", "lax", "none"]).default("lax"),
+  SMTP_HOST: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().min(1).optional(),
+  ),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65_535).default(465),
+  SMTP_SECURE: z.enum(["true", "false"]).default("true").transform((value) => value === "true"),
+  SMTP_USER: optionalEnvString,
+  SMTP_PASSWORD: optionalEnvString,
+  SMTP_FROM: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().email().optional(),
+  ),
+}).superRefine((values, context) => {
+  const smtpConfigured = Boolean(
+    values.SMTP_HOST || values.SMTP_USER || values.SMTP_PASSWORD || values.SMTP_FROM,
+  );
+  if (!smtpConfigured) return;
+  for (const field of ["SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM"] as const) {
+    if (!values[field]) {
+      context.addIssue({ code: "custom", path: [field], message: `${field} is required when configuring SMTP` });
+    }
+  }
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
