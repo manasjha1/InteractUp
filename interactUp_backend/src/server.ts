@@ -1,5 +1,3 @@
-import "dotenv/config";
-
 import { app } from "./app.js";
 import { connectDatabase, sequelize } from "./config/database.js";
 import { env } from "./config/env.js";
