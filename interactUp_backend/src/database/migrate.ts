@@ -2,9 +2,10 @@ import { Umzug, SequelizeStorage } from "umzug";
 import { sequelize } from "../config/database.js";
 import { initialSchema } from "./migrations/202612050001-initial-schema.js";
 import { renamePasswordColumn } from "./migrations/202612060001-rename-password-column.js";
+import { emailVerificationAttempts } from "./migrations/202612080001-email-verification-attempts.js";
 
 const migrator = new Umzug({
-  migrations: [initialSchema, renamePasswordColumn],
+  migrations: [initialSchema, renamePasswordColumn, emailVerificationAttempts],
   context: sequelize.getQueryInterface(),
   storage: new SequelizeStorage({ sequelize }),
   logger: console,
