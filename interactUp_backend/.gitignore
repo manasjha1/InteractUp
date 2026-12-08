@@ -4,3 +4,4 @@ dist/
 .env.example
 *.log
 npm-debug.log*
+API_CURL_REQUESTS.md
