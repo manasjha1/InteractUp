@@ -154,6 +154,7 @@ export interface EmailVerificationTokenFields extends BaseFields {
   tokenHash: string;
   expiresAt: Date;
   usedAt: Date | null;
+  attempts: number;
 }
 
 function tableOptions(tableName: string) {
@@ -768,8 +769,8 @@ export const PasswordResetToken = sequelize.define<
 );
 
 export const EmailVerificationToken = sequelize.define<
-  DefinedModel<EmailVerificationTokenFields, "usedAt">,
-  Create<EmailVerificationTokenFields, "usedAt">
+  DefinedModel<EmailVerificationTokenFields, "usedAt" | "attempts">,
+  Create<EmailVerificationTokenFields, "usedAt" | "attempts">
 >(
   "EmailVerificationToken",
   {
@@ -778,6 +779,7 @@ export const EmailVerificationToken = sequelize.define<
     tokenHash: { type: DataTypes.STRING(255), allowNull: false, unique: true },
     expiresAt: { type: DataTypes.DATE, allowNull: false },
     usedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
+    attempts: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },
   },
   {
     ...tableOptions("email_verification_tokens"),
