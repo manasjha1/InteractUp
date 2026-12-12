@@ -1,8 +1,8 @@
 # InteractUp
 
-InteractUp is a confidence and communication practice platform. The app provides the Speaker Booth, Circle Match, Streak Arena, and a member dashboard.
+InteractUp is a confidence and communication practice platform. It provides the Speaker Booth, Circle Match, Streak Arena, and a member dashboard.
 
-## Frontend setup
+## Frontend
 
 ```powershell
 cd interactUp_frontend
@@ -11,25 +11,23 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Firebase web settings are supplied in the local ignored `.env` file. The web API key is a client identifier; access to member data is restricted by Firebase Security Rules.
+Firebase Authentication handles email/password and Google sign-in, including email verification. The browser obtains a Firebase ID token and sends it to the Express API as a bearer token. Profile, Circle Match, and Speaker Booth practice data are stored in MySQL through that API. Profile images continue to use Firebase Storage.
 
-## Firebase services used
+Set `VITE_API_URL` to the backend API base URL. For local development it defaults to `http://localhost:5000/api/v1`.
 
-- Firebase Authentication: email/password with email verification and Google sign-in.
-- Cloud Firestore: member profiles, Circle Match preferences, and Speaker Booth practice sessions.
-- Cloud Storage: member avatar images.
-
-In Firebase Console, enable Email/Password and Google under Authentication > Sign-in method. Create a Cloud Firestore database and enable the Storage bucket for this project. Add the local development domain (usually `localhost`) to Authentication > Settings > Authorized domains.
-
-Publish the checked-in Firestore and Storage rules with the Firebase CLI when ready:
+## Backend and MySQL
 
 ```powershell
-cd interactUp_frontend
-firebase deploy --only firestore:rules,storage
+cd interactUp_backend
+npm install
+Copy-Item .env.example .env
+# Set the MySQL connection and Firebase project values in .env.
+npm run db:migrate
+npm run dev
 ```
 
-The Firebase CLI configuration intentionally contains no Hosting target. This project does not use Firebase Hosting.
+The backend uses Node.js, Express, Sequelize, and MySQL. Set `GOOGLE_APPLICATION_CREDENTIALS` for the backend process to a private Firebase service-account JSON file, or use Google Application Default Credentials in the deployment environment. Never put service-account credentials in the frontend or commit them.
 
-## Data migration
+The API checks Firebase ID-token signatures, expiration, project audience, and verified email status before accessing member records. It does not implement password, email-code, or session-cookie authentication. Backend migrations and the `SequelizeMeta` ledger manage the MySQL schema; do not use `sequelize.sync({ alter: true })`.
 
-The frontend now talks directly to Firebase. It does not call the old MySQL API. Existing MySQL data is not copied to Firestore by this change; users authenticate through Firebase and their member profile is created on their first verified sign-in.
+The checked-in Firebase CLI config has no Hosting target. Firebase Storage rules remain in `interactUp_frontend/storage.rules` for member profile images.
