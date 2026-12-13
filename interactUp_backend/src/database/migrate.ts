@@ -4,9 +4,10 @@ import { initialSchema } from "./migrations/202612050001-initial-schema.js";
 import { renamePasswordColumn } from "./migrations/202612060001-rename-password-column.js";
 import { emailVerificationAttempts } from "./migrations/202612080001-email-verification-attempts.js";
 import { firebaseMemberData } from "./migrations/202612120001-firebase-member-data.js";
+import { userActivities } from "./migrations/202612130001-user-activities.js";
 
 const migrator = new Umzug({
-  migrations: [initialSchema, renamePasswordColumn, emailVerificationAttempts, firebaseMemberData],
+  migrations: [initialSchema, renamePasswordColumn, emailVerificationAttempts, firebaseMemberData, userActivities],
   context: sequelize.getQueryInterface(),
   storage: new SequelizeStorage({ sequelize }),
   logger: console,
