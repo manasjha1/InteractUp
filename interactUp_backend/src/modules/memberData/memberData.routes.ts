@@ -6,6 +6,8 @@ import {
   getCircleMatch,
   getMemberProfile,
   getPracticeSummary,
+  getStreakSummary,
+  recordUserActivity,
   saveCircleMatch,
   savePracticeSession,
   updateMemberProfile,
@@ -23,8 +25,8 @@ const circleMatchAnswers = z.object({
     "Impromptu Speaking, Stage Fear & Fluency",
     "Personal Branding & LinkedIn Networks",
     "Mental Wellness, Support & True Friends",
-    "Corporate Casing, Excel & Valuation Modelling",
-    "Pitching Startups & Raising Venture Funding",
+    "Structured Problem-Solving, Casework & Analytical Skills",
+    "Creative Writer, Actor, or Artist",
   ]),
   commitment: z.enum([
     "Highly consistent: Active weekly meetings",
@@ -42,6 +44,15 @@ const practiceSessionInput = z.object({
   relevance: z.number().int().min(0).max(100),
   wordsPerMinute: z.number().int().min(0).max(1000),
   fillerCount: z.number().int().min(0).max(100),
+}).strict();
+
+const activityInput = z.object({
+  type: z.enum(["visit", "link_click", "practice_session", "circle_match", "event_participation"]),
+  description: z.string().trim().min(1).max(200),
+  targetUrl: z.string().url().max(2048).refine((value) => value.startsWith("https://") || value.startsWith("http://"), "Activity links must use HTTP or HTTPS").optional(),
+  timeZone: z.string().trim().min(1).max(100).refine((value) => {
+    try { Intl.DateTimeFormat("en", { timeZone: value }); return true; } catch { return false; }
+  }, "Provide a valid time zone"),
 }).strict();
 
 const profileUpdate = z.object({
@@ -64,6 +75,20 @@ function identityFromRequest(req: Parameters<RequestHandler>[0]) {
 
 export const memberDataRoutes = Router();
 memberDataRoutes.use(authenticateFirebaseUser);
+
+memberDataRoutes.post("/activities", async (req, res) => {
+  const input = parseBody(activityInput, req.body);
+  const result = await recordUserActivity(identityFromRequest(req), input);
+  res.status(result.recorded ? 201 : 200).json({ success: true, data: result });
+});
+
+memberDataRoutes.get("/activities/streak", async (req, res) => {
+  const timeZone = typeof req.query.timeZone === "string" ? req.query.timeZone : "UTC";
+  try { Intl.DateTimeFormat("en", { timeZone }); } catch {
+    throw new ApiError(400, "VALIDATION_ERROR", "Provide a valid time zone");
+  }
+  res.json({ success: true, data: await getStreakSummary(identityFromRequest(req), timeZone) });
+});
 
 memberDataRoutes.get("/me", async (req, res) => {
   res.json({ success: true, data: await getMemberProfile(identityFromRequest(req)) });
