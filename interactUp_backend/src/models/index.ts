@@ -52,6 +52,13 @@ export interface PracticeSessionFields extends BaseFields {
   wordsPerMinute: number;
   fillerCount: number;
 }
+export interface UserActivityFields extends BaseFields {
+  userId: string;
+  type: "visit" | "link_click" | "practice_session" | "circle_match" | "event_participation";
+  description: string;
+  targetUrl: string | null;
+  activityDate: string;
+}
 export interface InitiativeFields extends BaseFields {
   title: string;
   slug: string;
@@ -240,6 +247,31 @@ export const PracticeSession = sequelize.define<
   {
     ...tableOptions("practice_sessions"),
     indexes: [{ fields: ["user_id", "created_at"] }],
+  },
+);
+
+export const UserActivity = sequelize.define<
+  DefinedModel<UserActivityFields, "targetUrl">,
+  Create<UserActivityFields, "targetUrl">
+>(
+  "UserActivity",
+  {
+    ...baseAttributes(),
+    userId: { type: DataTypes.UUID, allowNull: false },
+    type: {
+      type: DataTypes.ENUM("visit", "link_click", "practice_session", "circle_match", "event_participation"),
+      allowNull: false,
+    },
+    description: { type: DataTypes.STRING(200), allowNull: false },
+    targetUrl: { type: DataTypes.STRING(2048), allowNull: true },
+    activityDate: { type: DataTypes.DATEONLY, allowNull: false },
+  },
+  {
+    ...tableOptions("user_activities"),
+    indexes: [
+      { fields: ["user_id", "activity_date"] },
+      { fields: ["user_id", "created_at"] },
+    ],
   },
 );
 
@@ -802,6 +834,8 @@ export function initializeAssociations(): void {
     onUpdate: "CASCADE",
   });
   PracticeSession.belongsTo(User, { as: "user", foreignKey: "userId" });
+  User.hasMany(UserActivity, { as: "activities", foreignKey: "userId", onDelete: "CASCADE", onUpdate: "CASCADE" });
+  UserActivity.belongsTo(User, { as: "user", foreignKey: "userId" });
   associationsInitialized = true;
 }
 
@@ -822,6 +856,7 @@ export const models = {
   AuditLog,
   CircleMatch,
   PracticeSession,
+  UserActivity,
 
 } as const;
 
