@@ -4,6 +4,7 @@ import { corsMiddleware } from "./config/cors.js";
 import { securityMiddleware } from "./config/security.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFoundHandler } from "./middleware/notFound.js";
+import { announcementRoutes } from "./modules/announcements/announcements.routes.js";
 import { memberDataRoutes } from "./modules/memberData/memberData.routes.js";
 
 export const app = express();
@@ -13,6 +14,7 @@ app.use(securityMiddleware);
 app.use(corsMiddleware);
 app.use(express.json({ limit: "1mb" }));
 
+app.use("/api/v1", announcementRoutes);
 app.use("/api/v1", memberDataRoutes);
 
 app.get("/api/v1/health", async (_req, res) => {
