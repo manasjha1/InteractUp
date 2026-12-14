@@ -14,7 +14,8 @@ const announcementInput = z.object({
   title: z.string().trim().min(1).max(180),
   details: z.string().trim().min(1).max(20_000),
   softSkillFocus: z.string().trim().min(1).max(500),
-  status: z.enum(["draft", "published", "completed", "cancelled"]),
+  status: z.enum(["active", "live", "ongoing", "closed"]),
+  publicationStatus: z.enum(["draft", "published"]),
   actionLabel: z.string().trim().min(1).max(80),
   actionUrl: z.string().url().max(2048).refine(
     (value) => value.startsWith("https://") || value.startsWith("http://"),
