@@ -11,12 +11,20 @@ export const sequelize = new Sequelize(
     dialect: "mysql",
     logging: false,
 
-    dialectOptions: {
-      allowPublicKeyRetrieval: true,
-    },
+    dialectOptions:
+      env.NODE_ENV === "production"
+        ? {
+            ssl: {
+              minVersion: "TLSv1.2",
+              rejectUnauthorized: true,
+            },
+          }
+        : {
+            allowPublicKeyRetrieval: true,
+          },
 
     pool: {
-      max: 10,
+      max: 5,
       min: 0,
       acquire: 30_000,
       idle: 10_000,
@@ -30,6 +38,11 @@ export const sequelize = new Sequelize(
 );
 
 export async function connectDatabase(): Promise<void> {
-  await sequelize.authenticate();
-  console.info("MySQL database connected successfully");
+  try {
+    await sequelize.authenticate();
+    console.info("MySQL-compatible database connected successfully");
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    throw error;
+  }
 }
