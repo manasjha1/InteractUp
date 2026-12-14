@@ -112,7 +112,8 @@ export interface AnnouncementFields extends BaseFields {
   actionLabel: string | null;
   actionUrl: string | null;
   publishedAt: Date | null;
-  status: "draft" | "published" | "completed" | "cancelled";
+  status: "active" | "live" | "ongoing" | "closed";
+  publicationStatus: "draft" | "published";
 }
 export interface ApplicationFields extends BaseFields {
   applicantUserId: string | null;
@@ -515,11 +516,21 @@ export const Certificate = sequelize.define<
 export const Announcement = sequelize.define<
   DefinedModel<
     AnnouncementFields,
-    "thumbnail" | "actionLabel" | "actionUrl" | "publishedAt" | "status"
+    | "thumbnail"
+    | "actionLabel"
+    | "actionUrl"
+    | "publishedAt"
+    | "status"
+    | "publicationStatus"
   >,
   Create<
     AnnouncementFields,
-    "thumbnail" | "actionLabel" | "actionUrl" | "publishedAt" | "status"
+    | "thumbnail"
+    | "actionLabel"
+    | "actionUrl"
+    | "publishedAt"
+    | "status"
+    | "publicationStatus"
   >
 >(
   "Announcement",
@@ -550,14 +561,20 @@ export const Announcement = sequelize.define<
     },
     publishedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
     status: {
-      type: DataTypes.ENUM("draft", "published", "completed", "cancelled"),
+      type: DataTypes.ENUM("active", "live", "ongoing", "closed"),
+      allowNull: false,
+      defaultValue: "active",
+    },
+    publicationStatus: {
+      type: DataTypes.ENUM("draft", "published"),
       allowNull: false,
       defaultValue: "draft",
+      field: "publication_status",
     },
   },
   {
     ...tableOptions("announcements"),
-    indexes: [{ fields: ["status", "published_at"] }],
+    indexes: [{ fields: ["publication_status", "published_at"] }],
   },
 );
 
