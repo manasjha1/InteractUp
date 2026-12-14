@@ -1,0 +1,795 @@
+import React, {
+  useRef,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  useImperativeHandle,
+  forwardRef,
+  memo,
+} from 'react';
+import { motion } from 'framer-motion';
+import { ChevronRight } from 'lucide-react';
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+import { InkButton } from './ui/InkButton';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export interface WheelCarouselItem {
+  id?: string | number;
+  label: string;
+  image?: string;
+  category?: string;
+  description?: string;
+  [key: string]: any;
+}
+
+export type WheelCarouselMode = 'light' | 'dark' | 'custom';
+export type PhotoAspect = '3/4' | '1/1' | '4/3' | '16/9' | string;
+
+export interface WheelCarouselRef {
+  scrollToIndex: (index: number) => void;
+  next: () => void;
+  prev: () => void;
+  getSelectedIndex: () => number;
+  getSelectedItem: () => WheelCarouselItem | undefined;
+}
+
+export interface WheelCarouselProps {
+  items?: WheelCarouselItem[];
+  mode?: WheelCarouselMode;
+  photoSide?: 'left' | 'right';
+  photoWidth?: number;
+  photoAspect?: PhotoAspect;
+  contentWidth?: number;
+  gap?: number;
+  photoRadius?: number;
+  crossfade?: number;
+  radius?: number;
+  spacing?: number;
+  visibleItems?: number;
+  apexInset?: number;
+  itemFont?: React.CSSProperties;
+  textColor?: string;
+  selectedColor?: string;
+  showMarker?: boolean;
+  markerColor?: string;
+  markerSize?: number;
+  markerGap?: number;
+  background?: string;
+  scrollSpeed?: number;
+  dragSpeed?: number;
+  snap?: boolean;
+  momentum?: boolean;
+  edgeFade?: boolean;
+  edgeFadeSize?: number;
+  initialIndex?: number;
+  onItemChange?: (item: WheelCarouselItem, index: number) => void;
+  onItemClick?: (item: WheelCarouselItem, index: number) => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export const defaultCarouselItems: WheelCarouselItem[] = [
+  {
+    id: 'streak-arena',
+    label: 'Streak Arena',
+    image: '/streak-arena-preview.svg',
+    category: 'Daily Progress',
+    description: 'Turn steady effort into a habit. Track your daily progress and keep your momentum going.',
+    href: '/streak-arena',
+    cta: 'Enter Streak Arena',
+  },
+  {
+    id: 'speaker-booth',
+    label: 'Speaker Booth',
+    image: '/speaker-booth-preview.svg',
+    category: 'Speaking Practice',
+    description: 'Practice a spontaneous prompt, find your delivery flow, and get a little better every time.',
+    href: '/booth',
+    cta: 'Try the booth',
+  },
+  {
+    id: 'circle-match',
+    label: 'Circle Match',
+    image: '/circle-match-preview.svg',
+    category: 'Community',
+    description: 'Find supportive people who share your goals, interests, and pace of growth.',
+    href: '/circle-match',
+    cta: 'Build my circle',
+  },
+];
+
+const THEME_PRESETS = {
+  dark: {
+    bg: '#09090b',
+    text: 'rgba(255, 255, 255, 0.35)',
+    sel: '#fafafa',
+    marker: '#fafafa',
+    panel: '#18181b',
+  },
+  light: {
+    bg: '#ffffff',
+    text: 'rgba(9, 9, 11, 0.28)',
+    sel: '#09090b',
+    marker: '#09090b',
+    panel: '#f4f4f5',
+  },
+};
+
+interface PhotoCardProps {
+  image?: string;
+  label?: string;
+  aspect: PhotoAspect;
+  radius: number;
+  widthPercent: number;
+  crossfade?: number;
+  panel: string;
+  mode?: string;
+}
+
+const PhotoCard = memo<PhotoCardProps>(
+  ({ image, label, aspect, radius, widthPercent, crossfade = 0.45, panel, mode }) => {
+    const [currentImage, setCurrentImage] = useState<string | undefined>(image);
+    const [prevImage, setPrevImage] = useState<string | undefined>(undefined);
+    const [isCrossfading, setIsCrossfading] = useState<boolean>(false);
+    const timeoutRef = useRef<number | null>(null);
+
+    useEffect(() => {
+      if (image !== currentImage) {
+        setPrevImage(currentImage);
+        setCurrentImage(image);
+        setIsCrossfading(true);
+
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        timeoutRef.current = window.setTimeout(() => {
+          setIsCrossfading(false);
+          setPrevImage(undefined);
+        }, crossfade * 1000);
+      }
+    }, [image, currentImage, crossfade]);
+
+    return (
+      <div
+        className='w-screen h-full flex align-middle justify-center contain-layout contain-paint p-8 bg-transparent'
+        style={{
+          flex: `0 0 ${widthPercent}%`,
+        }}
+      >
+        <div
+          className="relative w-full max-h-full overflow-hidden"
+          style={{
+            borderRadius: radius,
+            aspectRatio: aspect,
+            background: panel,
+            border:
+              mode === 'dark'
+                ? '1px solid rgba(255, 255, 255, 0.1)'
+                : mode === 'custom'
+                  ? '1px solid rgba(232, 121, 46, 0.18)'
+                  : '1px solid rgba(0, 0, 0, 0.08)',
+            boxShadow:
+              mode === 'dark'
+                ? '0 16px 40px -16px rgba(0, 0, 0, 0.65)'
+                : '0 12px 32px -12px rgba(0, 0, 0, 0.12)',
+            transform: 'translate3d(0, 0, 0)',
+            backfaceVisibility: 'hidden',
+          }}
+        >
+          {prevImage && (
+            <img
+              src={prevImage}
+              alt=""
+              decoding="async"
+              loading="eager"
+              className={cn(
+                'absolute inset-0 w-full h-full object-cover transition-all',
+                isCrossfading ? 'opacity-0 scale-95 blur-md' : 'opacity-100 scale-100 blur-0'
+              )}
+              style={{
+                transitionDuration: `${crossfade}s`,
+                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                willChange: 'transform, opacity, filter',
+              }}
+            />
+          )}
+
+          {currentImage ? (
+            <img
+              src={currentImage}
+              alt={label || 'Carousel view'}
+              decoding="async"
+              loading="eager"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{
+                animation: isCrossfading
+                  ? `liquidPhotoEnter ${crossfade}s cubic-bezier(0.16, 1, 0.3, 1)`
+                  : 'none',
+                willChange: 'transform, opacity, filter',
+              }}
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-end p-6 text-muted-foreground bg-linear-to-br from-zinc-900 to-zinc-950 text-sm">
+              {label}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+);
+
+PhotoCard.displayName = 'PhotoCard';
+
+export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
+  (
+    {
+      items = defaultCarouselItems,
+      mode = 'light',
+      photoSide = 'left',
+      photoWidth = 36,
+      photoAspect = '3/4',
+      contentWidth = 800,
+      gap = 48,
+      photoRadius = 16,
+      crossfade = 0.45,
+      radius = 330,
+      spacing = 14,
+      visibleItems = 7,
+      apexInset = 20,
+      itemFont = {
+        fontSize: '28px',
+        fontWeight: 600,
+        letterSpacing: '-0.028em',
+        lineHeight: '1.15em',
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+      },
+      textColor,
+      selectedColor,
+      showMarker = true,
+      markerColor,
+      markerSize = 18,
+      markerGap = 18,
+      background,
+      scrollSpeed = 0.007,
+      dragSpeed = 0.016,
+      snap = true,
+      momentum = true,
+      edgeFade = true,
+      edgeFadeSize = 30,
+      initialIndex = 0,
+      onItemChange,
+      onItemClick,
+      className = '',
+      style = {},
+    },
+    ref
+  ) => {
+    const list = items && items.length > 0 ? items : defaultCarouselItems;
+    const total = list.length;
+
+    // Memoized because an effect below depends on it. In `custom` mode this was
+    // a fresh object literal every render, so that effect re-applied every
+    // transform on every render.
+    const theme = useMemo(
+      () =>
+        mode === 'custom'
+          ? {
+            bg: background || '#fff6ec',
+            text: textColor || 'rgba(180, 90, 20, 0.45)',
+            sel: selectedColor || '#b4541e',
+            marker: markerColor || selectedColor || '#b4541e',
+            panel: background || '#fff6ec',
+          }
+          : THEME_PRESETS[mode] || THEME_PRESETS.light,
+      [background, markerColor, mode, selectedColor, textColor],
+    );
+
+    const startingIndex = ((Math.round(initialIndex) % total) + total) % total;
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const rotPos = useRef<number>(startingIndex);
+    const velocity = useRef<number>(0);
+    const isDragging = useRef<boolean>(false);
+    const animFrameId = useRef<number | null>(null);
+    const lastTimestamp = useRef<number>(0);
+    const dragStartY = useRef<number>(0);
+    const dragStartRot = useRef<number>(startingIndex);
+    const prevRot = useRef<number>(startingIndex);
+    const targetSnapIndex = useRef<number | null>(null);
+    const velocitySamples = useRef<{ delta: number; dt: number }[]>([]);
+
+    const configRef = useRef({
+      scrollSpeed,
+      dragSpeed,
+      snap,
+      momentum,
+      total,
+      radius,
+      spacing,
+      visibleItems,
+      apexInset,
+      theme,
+    });
+
+    configRef.current = {
+      scrollSpeed,
+      dragSpeed,
+      snap,
+      momentum,
+      total,
+      radius,
+      spacing,
+      visibleItems,
+      apexInset,
+      theme,
+    };
+
+    const [selectedIndex, setSelectedIndex] = useState<number>(startingIndex);
+
+    useEffect(() => {
+      for (let offset = -3; offset <= 3; offset++) {
+        const idx = ((selectedIndex + offset) % total + total) % total;
+        const imgUrl = list[idx]?.image;
+        if (imgUrl) {
+          const preloader = new Image();
+          preloader.src = imgUrl;
+        }
+      }
+    }, [selectedIndex, list, total]);
+
+    const getShortestDistance = useCallback((diff: number, count: number) => {
+      let n = ((diff % count) + count) % count;
+      if (n > count / 2) n -= count;
+      return n;
+    }, []);
+
+    const applyTransforms = useCallback(
+      (currentRot: number, _currentVelocity: number) => {
+        const { total: count, radius: r, spacing: sp, visibleItems: vis, apexInset: apex, theme: th } =
+          configRef.current;
+
+        for (let i = 0; i < count; i++) {
+          const el = itemRefs.current[i];
+          if (!el) continue;
+
+          const dist = getShortestDistance(i - currentRot, count);
+          const absDist = Math.abs(dist);
+
+          if (absDist > vis + 1.2) {
+            if (el.style.display !== 'none') el.style.display = 'none';
+            continue;
+          }
+
+          if (el.style.display !== 'block') el.style.display = 'block';
+
+          const angleDeg = dist * sp;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const translateX = -r * (1 - Math.cos(angleRad));
+          const translateY = r * Math.sin(angleRad);
+          const normalizedDist = Math.min(absDist / vis, 1);
+          const opacity = Math.cos((normalizedDist * Math.PI) / 2);
+          const scale = 1 - Math.min(absDist * 0.038, 0.42);
+          const isSelected = absDist < 0.5;
+
+          el.style.transform = `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0px) translateY(-50%) rotate(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          el.style.opacity = Math.max(0, opacity).toFixed(3);
+          el.style.color = isSelected ? th.sel : th.text;
+          el.style.left = `${apex}%`;
+        }
+      },
+      [getShortestDistance]
+    );
+
+    const stepPhysics = useCallback(
+      (timestamp: number) => {
+        if (!lastTimestamp.current) lastTimestamp.current = timestamp;
+        const dt = Math.min(Math.max(timestamp - lastTimestamp.current, 0.5), 32);
+        lastTimestamp.current = timestamp;
+        const dtSeconds = dt / 1000;
+
+        let keepGoing = false;
+
+        if (isDragging.current) {
+          keepGoing = true;
+        } else if (targetSnapIndex.current !== null) {
+          const diff = getShortestDistance(
+            targetSnapIndex.current - rotPos.current,
+            configRef.current.total
+          );
+          if (Math.abs(diff) > 0.0003) {
+            const springDecay = 1 - Math.exp(-15 * dtSeconds);
+            rotPos.current += diff * springDecay;
+            velocity.current = diff * springDecay * 0.5;
+            keepGoing = true;
+          } else {
+            rotPos.current =
+              ((targetSnapIndex.current % configRef.current.total) +
+                configRef.current.total) %
+              configRef.current.total;
+            targetSnapIndex.current = null;
+            velocity.current = 0;
+          }
+        } else if (Math.abs(velocity.current) > 0.0003) {
+          rotPos.current += velocity.current * (dt / 16.667);
+          const decay = configRef.current.momentum ? 0.955 : 0.75;
+          velocity.current *= Math.pow(decay, dt / 16.667);
+          keepGoing = true;
+        } else {
+          velocity.current = 0;
+          if (configRef.current.snap) {
+            const nearest = Math.round(rotPos.current);
+            const snapDiff = nearest - rotPos.current;
+            if (Math.abs(snapDiff) > 0.0003) {
+              const snapEase = 1 - Math.exp(-18 * dtSeconds);
+              rotPos.current += snapDiff * snapEase;
+              keepGoing = true;
+            } else {
+              rotPos.current = nearest;
+            }
+          }
+        }
+
+        const currentPos = rotPos.current;
+        applyTransforms(currentPos, velocity.current);
+
+        const count = configRef.current.total;
+        const rounded = ((Math.round(currentPos) % count) + count) % count;
+        setSelectedIndex((prev) => (prev === rounded ? prev : rounded));
+
+        if (keepGoing) {
+          animFrameId.current = requestAnimationFrame(stepPhysics);
+        } else {
+          animFrameId.current = null;
+          lastTimestamp.current = 0;
+          applyTransforms(currentPos, 0);
+        }
+      },
+      [applyTransforms, getShortestDistance]
+    );
+
+    const scheduleLoop = useCallback(() => {
+      if (animFrameId.current === null) {
+        lastTimestamp.current = 0;
+        animFrameId.current = requestAnimationFrame(stepPhysics);
+      }
+    }, [stepPhysics]);
+
+    const prevSelectedIndexRef = useRef(selectedIndex);
+    useEffect(() => {
+      if (prevSelectedIndexRef.current !== selectedIndex) {
+        prevSelectedIndexRef.current = selectedIndex;
+        if (onItemChange) {
+          onItemChange(list[selectedIndex], selectedIndex);
+        }
+      }
+    }, [selectedIndex, list, onItemChange]);
+
+    useEffect(() => {
+      applyTransforms(rotPos.current, 0);
+    }, [theme, applyTransforms]);
+
+    const scrollToIndex = useCallback(
+      (idx: number) => {
+        targetSnapIndex.current = idx;
+        velocity.current = 0;
+        scheduleLoop();
+      },
+      [scheduleLoop]
+    );
+
+    const next = useCallback(() => {
+      scrollToIndex(selectedIndex + 1);
+    }, [scrollToIndex, selectedIndex]);
+
+    const prev = useCallback(() => {
+      scrollToIndex(selectedIndex - 1);
+    }, [scrollToIndex, selectedIndex]);
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        scrollToIndex,
+        next,
+        prev,
+        getSelectedIndex: () => selectedIndex,
+        getSelectedItem: () => list[selectedIndex],
+      }),
+      [scrollToIndex, next, prev, selectedIndex, list]
+    );
+
+    const handleWheel = useCallback(
+      (e: WheelEvent) => {
+        targetSnapIndex.current = null;
+        const delta = e.deltaY;
+        const currentIndex = ((Math.round(rotPos.current) % total) + total) % total;
+        const movingDown = delta > 0;
+        const movingUp = delta < 0;
+
+        if ((movingDown && currentIndex === total - 1) || (movingUp && currentIndex === 0)) {
+          return;
+        }
+
+        e.preventDefault();
+        rotPos.current += delta * configRef.current.scrollSpeed;
+        velocity.current = delta * configRef.current.scrollSpeed * 0.26;
+        scheduleLoop();
+      },
+      [scheduleLoop]
+    );
+
+    const handlePointerDown = useCallback(
+      (e: React.PointerEvent<HTMLDivElement>) => {
+        isDragging.current = true;
+        targetSnapIndex.current = null;
+        velocity.current = 0;
+        dragStartY.current = e.clientY;
+        dragStartRot.current = rotPos.current;
+        prevRot.current = rotPos.current;
+        velocitySamples.current = [];
+
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch { }
+        scheduleLoop();
+      },
+      [scheduleLoop]
+    );
+
+    const handlePointerMove = useCallback(
+      (e: React.PointerEvent<HTMLDivElement>) => {
+        if (!isDragging.current) return;
+        const delta = e.clientY - dragStartY.current;
+        const nextRot = dragStartRot.current - delta * configRef.current.dragSpeed;
+        const rotDelta = nextRot - prevRot.current;
+
+        velocitySamples.current.push({ delta: rotDelta, dt: 16.667 });
+        if (velocitySamples.current.length > 4) {
+          velocitySamples.current.shift();
+        }
+
+        let sumDelta = 0;
+        let weightSum = 0;
+        velocitySamples.current.forEach((sample, idx) => {
+          const weight = idx + 1;
+          sumDelta += sample.delta * weight;
+          weightSum += weight;
+        });
+
+        velocity.current = weightSum > 0 ? (sumDelta / weightSum) * 1.15 : rotDelta;
+        prevRot.current = nextRot;
+        rotPos.current = nextRot;
+
+        scheduleLoop();
+      },
+      [scheduleLoop]
+    );
+
+    const handlePointerUp = useCallback(
+      (e: React.PointerEvent<HTMLDivElement>) => {
+        if (isDragging.current) {
+          isDragging.current = false;
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          } catch { }
+          scheduleLoop();
+        }
+      },
+      [scheduleLoop]
+    );
+
+    useEffect(() => {
+      const node = containerRef.current;
+      if (!node) return;
+
+      node.addEventListener('wheel', handleWheel, { passive: false });
+      return () => {
+        node.removeEventListener('wheel', handleWheel);
+        if (animFrameId.current !== null) {
+          cancelAnimationFrame(animFrameId.current);
+        }
+      };
+    }, [handleWheel]);
+
+    const handleKeyDown = useCallback(
+      (e: React.KeyboardEvent) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          next();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prev();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          scrollToIndex(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          scrollToIndex(total - 1);
+        }
+      },
+      [next, prev, scrollToIndex, total]
+    );
+
+    const activeItem = list[selectedIndex];
+
+    const verticalMask = `linear-gradient(to bottom, transparent 0%, black ${edgeFadeSize}%, black ${100 - edgeFadeSize}%, transparent 100%)`;
+    const horizontalMask = `linear-gradient(to right, transparent 0%, black ${edgeFadeSize}%, black ${100 - edgeFadeSize}%, transparent 100%)`;
+    const maskValue = edgeFade ? `${verticalMask}, ${horizontalMask}` : 'none';
+
+    return (
+      <motion.div
+        className={cn(
+          'relative mx-auto flex h-full w-screen items-center justify-center overflow-hidden',
+          className
+        )}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        style={{
+          background: 'transparent',
+          ...style,
+        }}
+      >
+        <style>{`
+          @keyframes liquidPhotoEnter {
+            0% { opacity: 0; transform: scale(1.06) translateY(6px); filter: blur(12px) contrast(1.1); }
+            60% { filter: blur(2px) contrast(1.03); }
+            100% { opacity: 1; transform: scale(1) translateY(0px); filter: blur(0px) contrast(1); }
+          }
+        `}</style>
+        <div
+          ref={containerRef}
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          className="flex h-full items-stretch justify-center select-none touch-none outline-none cursor-grab active:cursor-grabbing"
+          style={{
+            flexDirection: photoSide === 'right' ? 'row-reverse' : 'row',
+            gap,
+            width: `min(100%, ${contentWidth}px)`,
+            contain: 'layout size',
+          }}
+        >
+          <PhotoCard
+            image={activeItem?.image}
+            label={activeItem?.label}
+            aspect={photoAspect}
+            radius={photoRadius}
+            widthPercent={photoWidth}
+            crossfade={crossfade}
+            panel={theme.panel}
+            mode={mode}
+          />
+
+          <div
+            className="relative h-full overflow-hidden"
+            style={{
+              flex: '0 1 300px',
+              width: '360px',
+              maxWidth: '38%',
+              contain: 'layout paint',
+            }}
+          >
+            <motion.div
+              key={activeItem?.id ?? selectedIndex}
+              className="flex h-full flex-col justify-center"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {activeItem?.category && (
+                <p className="mb-4 text-xs font-medium uppercase tracking-[0.12em] text-[#555552]">
+                  {activeItem.category}
+                </p>
+              )}
+              <h2 className="m-0 text-4xl font-normal leading-[1.05] tracking-tighter text-black md:text-5xl">
+                {activeItem?.label}
+              </h2>
+              {activeItem?.description && (
+                <p className="mt-5 max-w-lg text-base leading-6 text-[#4a4a47]">
+                  {activeItem.description}
+                </p>
+              )}
+              {activeItem?.href && (
+                <div className="mt-6">
+                  <InkButton href={activeItem.href} variant="dark">
+                    {activeItem.cta || `Explore ${activeItem.label}`}
+                  </InkButton>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+);
+
+WheelCarousel.displayName = 'WheelCarousel';
+
+export const WheelCarouselDemo: React.FC = () => {
+  const customBg = '#fff6ec';
+  const customText = 'rgba(180, 90, 20, 0.45)';
+  const customSelected = '#b4541e';
+  const customMarker = '#b4541e';
+
+  useEffect(() => {
+    const body = document.body;
+    const html = document.documentElement;
+    const prevBodyBg = body.style.backgroundColor;
+    const prevHtmlBg = html.style.backgroundColor;
+
+    body.style.transition = 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+    html.style.transition = 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+    body.style.backgroundColor = customBg;
+    html.style.backgroundColor = customBg;
+
+    return () => {
+      body.style.backgroundColor = prevBodyBg;
+      html.style.backgroundColor = prevHtmlBg;
+    };
+  }, []);
+
+  return (
+    <div
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden font-sans"
+      style={{ backgroundColor: customBg }}
+    >
+      <div
+        className="pointer-events-none absolute top-[12%] left-[10%] h-112.5 w-112.5 animate-pulse rounded-full opacity-60 blur-[70px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(232, 121, 46, 0.18) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute right-[15%] bottom-[10%] h-125 w-125 rounded-full opacity-60 blur-[80px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(180, 84, 30, 0.14) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="z-10 flex h-full min-h-0 w-screen flex-1 items-center justify-center px-6 pb-8">
+        <WheelCarousel
+          items={defaultCarouselItems}
+          mode="custom"
+          photoSide="left"
+          photoWidth={34}
+          photoAspect="3/4"
+          contentWidth={920}
+          gap={100}
+          photoRadius={16}
+          crossfade={0.45}
+          radius={330}
+          spacing={14}
+          visibleItems={7}
+          apexInset={18}
+          showMarker={true}
+          markerSize={18}
+          markerGap={18}
+          scrollSpeed={0.007}
+          dragSpeed={0.016}
+          snap={true}
+          momentum={true}
+          edgeFade={true}
+          edgeFadeSize={30}
+          background={customBg}
+          textColor={customText}
+          selectedColor={customSelected}
+          markerColor={customMarker}
+          style={{ width: '100%', height: '100%', maxWidth: '920px' }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default WheelCarouselDemo;
