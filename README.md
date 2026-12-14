@@ -35,8 +35,9 @@ The API checks Firebase ID-token signatures, expiration, project audience, and v
 Run `npm run db:migrate` in `interactUp_backend` to add announcement details,
 soft-skill focus, and action-link fields. Administrators manage posts at
 `/admin/announcements`; members and visitors can browse published posts from
-the navbar notification menu. Drafts remain private. Backend writes and admin
-listing endpoints require a signed-in account whose MySQL `users.role` is
+the navbar notification menu after signing in. Drafts remain private. All
+announcement APIs require a signed-in account, and admin listing and write
+endpoints additionally require a MySQL `users.role` of
 `admin` or `super_admin`; grant that role through a trusted database operation.
 
 The checked-in Firebase CLI config has no Hosting target. Firebase Storage rules remain in `interactUp_frontend/storage.rules` for member profile images.
