@@ -107,9 +107,12 @@ export interface AnnouncementFields extends BaseFields {
   title: string;
   slug: string;
   content: string;
+  softSkillFocus: string;
   thumbnail: string | null;
+  actionLabel: string | null;
+  actionUrl: string | null;
   publishedAt: Date | null;
-  status: "draft" | "published";
+  status: "draft" | "published" | "completed" | "cancelled";
 }
 export interface ApplicationFields extends BaseFields {
   applicantUserId: string | null;
@@ -510,8 +513,14 @@ export const Certificate = sequelize.define<
 );
 
 export const Announcement = sequelize.define<
-  DefinedModel<AnnouncementFields, "thumbnail" | "publishedAt" | "status">,
-  Create<AnnouncementFields, "thumbnail" | "publishedAt" | "status">
+  DefinedModel<
+    AnnouncementFields,
+    "thumbnail" | "actionLabel" | "actionUrl" | "publishedAt" | "status"
+  >,
+  Create<
+    AnnouncementFields,
+    "thumbnail" | "actionLabel" | "actionUrl" | "publishedAt" | "status"
+  >
 >(
   "Announcement",
   {
@@ -519,14 +528,29 @@ export const Announcement = sequelize.define<
     title: { type: DataTypes.STRING(180), allowNull: false },
     slug: { type: DataTypes.STRING(200), allowNull: false, unique: true },
     content: { type: DataTypes.TEXT("long"), allowNull: false },
+    softSkillFocus: {
+      type: DataTypes.STRING(500),
+      allowNull: false,
+      defaultValue: "",
+    },
     thumbnail: {
+      type: DataTypes.STRING(2048),
+      allowNull: true,
+      defaultValue: null,
+    },
+    actionLabel: {
+      type: DataTypes.STRING(80),
+      allowNull: true,
+      defaultValue: null,
+    },
+    actionUrl: {
       type: DataTypes.STRING(2048),
       allowNull: true,
       defaultValue: null,
     },
     publishedAt: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
     status: {
-      type: DataTypes.ENUM("draft", "published"),
+      type: DataTypes.ENUM("draft", "published", "completed", "cancelled"),
       allowNull: false,
       defaultValue: "draft",
     },
