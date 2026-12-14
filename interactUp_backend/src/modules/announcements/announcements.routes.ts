@@ -43,6 +43,8 @@ function identityFromRequest(req: Parameters<RequestHandler>[0]) {
 
 export const announcementRoutes = Router();
 
+announcementRoutes.use(authenticateFirebaseUser);
+
 announcementRoutes.get("/announcements", async (_req, res) => {
   res.json({ success: true, data: await listPublishedAnnouncements() });
 });
@@ -53,8 +55,6 @@ announcementRoutes.get("/announcements/:slug", async (req, res) => {
     data: await getPublishedAnnouncement(req.params.slug),
   });
 });
-
-announcementRoutes.use(authenticateFirebaseUser);
 
 announcementRoutes.get("/admin/announcements", async (req, res) => {
   res.json({
