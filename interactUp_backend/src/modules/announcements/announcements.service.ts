@@ -13,12 +13,16 @@ export type AnnouncementInput = {
   details: string;
   softSkillFocus: string;
   status: AnnouncementStatus;
+  publicationStatus: "draft" | "published";
   actionLabel: string;
   actionUrl: string;
 };
 
-function serializeAnnouncement(announcement: InstanceType<typeof Announcement>) {
-  return {
+function serializeAnnouncement(
+  announcement: InstanceType<typeof Announcement>,
+  includePublicationStatus = false,
+) {
+  const result = {
     id: announcement.id,
     title: announcement.title,
     slug: announcement.slug,
@@ -31,6 +35,9 @@ function serializeAnnouncement(announcement: InstanceType<typeof Announcement>) 
     createdAt: announcement.createdAt,
     updatedAt: announcement.updatedAt,
   };
+  return includePublicationStatus
+    ? { ...result, publicationStatus: announcement.publicationStatus }
+    : result;
 }
 
 function slugForTitle(title: string) {
@@ -54,16 +61,16 @@ async function getAdministrator(identity: DecodedIdToken) {
 
 export async function listPublishedAnnouncements() {
   const announcements = await Announcement.findAll({
-    where: { status: { [Op.ne]: "draft" } },
+    where: { publicationStatus: "published" },
     order: [["publishedAt", "DESC"], ["createdAt", "DESC"]],
     limit: 50,
   });
-  return announcements.map(serializeAnnouncement);
+  return announcements.map((announcement) => serializeAnnouncement(announcement));
 }
 
 export async function getPublishedAnnouncement(slug: string) {
   const announcement = await Announcement.findOne({
-    where: { slug, status: { [Op.ne]: "draft" } },
+    where: { slug, publicationStatus: "published" },
   });
   if (!announcement) {
     throw new ApiError(404, "ANNOUNCEMENT_NOT_FOUND", "This announcement is no longer available");
@@ -76,14 +83,16 @@ export async function listAdminAnnouncements(identity: DecodedIdToken) {
   const announcements = await Announcement.findAll({
     order: [["updatedAt", "DESC"]],
   });
-  return announcements.map(serializeAnnouncement);
+  return announcements.map((announcement) =>
+    serializeAnnouncement(announcement, true),
+  );
 }
 
 function nextPublishedAt(
-  status: AnnouncementStatus,
+  publicationStatus: "draft" | "published",
   existingPublishedAt?: Date | null,
 ) {
-  if (status === "draft") return null;
+  if (publicationStatus === "draft") return null;
   return existingPublishedAt ?? new Date();
 }
 
@@ -98,11 +107,12 @@ export async function createAnnouncement(
     content: input.details,
     softSkillFocus: input.softSkillFocus,
     status: input.status,
+    publicationStatus: input.publicationStatus,
     actionLabel: input.actionLabel,
     actionUrl: input.actionUrl,
-    publishedAt: nextPublishedAt(input.status),
+    publishedAt: nextPublishedAt(input.publicationStatus),
   });
-  return serializeAnnouncement(announcement);
+  return serializeAnnouncement(announcement, true);
 }
 
 export async function updateAnnouncement(
@@ -120,9 +130,13 @@ export async function updateAnnouncement(
     content: input.details,
     softSkillFocus: input.softSkillFocus,
     status: input.status,
+    publicationStatus: input.publicationStatus,
     actionLabel: input.actionLabel,
     actionUrl: input.actionUrl,
-    publishedAt: nextPublishedAt(input.status, announcement.publishedAt),
+    publishedAt: nextPublishedAt(
+      input.publicationStatus,
+      announcement.publishedAt,
+    ),
   });
-  return serializeAnnouncement(announcement);
+  return serializeAnnouncement(announcement, true);
 }
