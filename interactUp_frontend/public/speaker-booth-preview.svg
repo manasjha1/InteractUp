@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="52" y1="24" x2="701" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0F7"/>
+      <stop offset=".52" stop-color="#FFF9F7"/>
+      <stop offset="1" stop-color="#F5ECFF"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="75" y1="0" x2="683" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FE4A97"/>
+      <stop offset=".52" stop-color="#FA7A77"/>
+      <stop offset="1" stop-color="#A554EF"/>
+    </linearGradient>
+    <filter id="shadow" x="17" y="12" width="726" height="582" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="8"/>
+      <feGaussianBlur stdDeviation="12"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.22 0 0 0 0.1 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="760" height="600" rx="32" fill="url(#wash)"/>
+  <circle cx="680" cy="85" r="52" fill="#F6DDF0" fill-opacity=".52"/>
+  <circle cx="78" cy="514" r="68" fill="#F8DDE9" fill-opacity=".48"/>
+  <g filter="url(#shadow)">
+    <rect x="48" y="42" width="664" height="500" rx="24" fill="white"/>
+    <rect x="48.5" y="42.5" width="663" height="499" rx="23.5" stroke="#EDE8F0"/>
+    <text x="78" y="82" fill="#A554EF" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.7">SPEAKER BOOTH</text>
+    <text x="78" y="116" fill="#211B2A" font-family="Arial, sans-serif" font-size="22" font-weight="700">Your turn to speak</text>
+    <rect x="620" y="68" width="62" height="27" rx="13.5" fill="#FFF0F2"/>
+    <circle cx="635" cy="81.5" r="4" fill="#ED4E89"/>
+    <text x="645" y="85" fill="#D83B76" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing=".8">LIVE</text>
+    <rect x="78" y="139" width="604" height="106" rx="16" fill="url(#wash)" stroke="#F0D8F4"/>
+    <text x="100" y="167" fill="#A554EF" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">GEN-Z DEBATE</text>
+    <text x="100" y="199" fill="#25212A" font-family="Arial, sans-serif" font-size="19" font-weight="700">Does social media bring people closer,</text>
+    <text x="100" y="224" fill="#25212A" font-family="Arial, sans-serif" font-size="19" font-weight="700">or make real connection harder?</text>
+    <rect x="78" y="265" width="350" height="232" rx="18" fill="#FAF9FB"/>
+    <text x="179" y="333" fill="#211B2A" font-family="Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">00:30</text>
+    <g fill="url(#brand)">
+      <rect x="138" y="369" width="5" height="19" rx="2.5" opacity=".65"/>
+      <rect x="150" y="360" width="5" height="35" rx="2.5" opacity=".75"/>
+      <rect x="162" y="366" width="5" height="23" rx="2.5" opacity=".8"/>
+      <rect x="174" y="354" width="5" height="47" rx="2.5"/>
+      <rect x="186" y="362" width="5" height="31" rx="2.5" opacity=".75"/>
+      <rect x="198" y="351" width="5" height="53" rx="2.5"/>
+      <rect x="210" y="365" width="5" height="25" rx="2.5" opacity=".8"/>
+      <rect x="222" y="358" width="5" height="39" rx="2.5" opacity=".85"/>
+      <rect x="234" y="368" width="5" height="19" rx="2.5" opacity=".7"/>
+      <rect x="246" y="355" width="5" height="45" rx="2.5"/>
+      <rect x="258" y="362" width="5" height="31" rx="2.5" opacity=".8"/>
+      <rect x="270" y="350" width="5" height="55" rx="2.5"/>
+      <rect x="282" y="365" width="5" height="25" rx="2.5" opacity=".8"/>
+      <rect x="294" y="358" width="5" height="39" rx="2.5" opacity=".85"/>
+      <rect x="306" y="367" width="5" height="21" rx="2.5" opacity=".7"/>
+      <rect x="318" y="355" width="5" height="45" rx="2.5"/>
+      <rect x="330" y="363" width="5" height="29" rx="2.5" opacity=".8"/>
+      <rect x="342" y="352" width="5" height="51" rx="2.5"/>
+      <rect x="354" y="366" width="5" height="23" rx="2.5" opacity=".75"/>
+      <rect x="366" y="359" width="5" height="37" rx="2.5" opacity=".85"/>
+    </g>
+    <text x="175" y="436" fill="#77727F" font-family="Arial, sans-serif" font-size="12">Your 30 seconds are on the clock</text>
+    <rect x="448" y="265" width="234" height="232" rx="18" fill="white" stroke="#EEEAF1"/>
+    <rect x="466" y="283" width="38" height="38" rx="11" fill="url(#wash)"/>
+    <path d="M477 306L483 298L488 302L495 291" stroke="#A554EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="514" y="297" fill="#8A8490" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1">INSTANT FEEDBACK</text>
+    <text x="514" y="313" fill="#19171F" font-family="Arial, sans-serif" font-size="14" font-weight="700">Your scorecard</text>
+    <g font-family="Arial, sans-serif" font-size="10" fill="#5F5A65">
+      <rect x="466" y="336" width="198" height="31" rx="8" fill="#FBFAFC"/>
+      <text x="478" y="355">Fluency score</text><text x="627" y="355" fill="#211B2A" font-weight="700">--</text>
+      <rect x="466" y="375" width="198" height="31" rx="8" fill="#FBFAFC"/>
+      <text x="478" y="394">Topic relevance</text><text x="627" y="394" fill="#211B2A" font-weight="700">--</text>
+      <rect x="466" y="414" width="198" height="31" rx="8" fill="#FBFAFC"/>
+      <text x="478" y="433">Speaking pace</text><text x="618" y="433" fill="#211B2A" font-weight="700">-- WPM</text>
+      <rect x="466" y="453" width="198" height="26" rx="8" fill="#FBFAFC"/>
+      <text x="478" y="470">Filler words</text><text x="627" y="470" fill="#211B2A" font-weight="700">--</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="84" y1="66" x2="683" y2="541" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FE4A97" stop-opacity=".12"/>
+      <stop offset=".52" stop-color="#FA7A77" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#A554EF" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="184" y1="140" x2="568" y2="452" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FE4A97"/>
+      <stop offset=".52" stop-color="#FA7A77"/>
+      <stop offset="1" stop-color="#A554EF"/>
+    </linearGradient>
+    <filter id="shadow" x="86" y="46" width="588" height="516" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="12"/>
+      <feGaussianBlur stdDeviation="16"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.22 0 0 0 0 0.13 0 0 0 0 0.3 0 0 0 0.12 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="760" height="600" rx="32" fill="url(#wash)"/>
+  <circle cx="640" cy="106" r="44" fill="#fff" fill-opacity=".52"/>
+  <circle cx="112" cy="486" r="58" fill="#fff" fill-opacity=".42"/>
+  <g filter="url(#shadow)">
+    <rect x="134" y="94" width="492" height="404" rx="28" fill="#fff"/>
+    <path d="M134 122c0-15.464 12.536-28 28-28h436c15.464 0 28 12.536 28 28v40H134v-40Z" fill="#FCFAFD"/>
+    <path d="M162 94h436c15.464 0 28 12.536 28 28v40H134v-40c0-15.464 12.536-28 28-28Z" stroke="#EFEAF2"/>
+    <circle cx="169" cy="128" r="5" fill="#FE4A97"/>
+    <circle cx="187" cy="128" r="5" fill="#FA7A77"/>
+    <circle cx="205" cy="128" r="5" fill="#A554EF"/>
+    <text x="380" y="135" fill="#5F5865" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">STREAK ARENA</text>
+    <rect x="168" y="186" width="424" height="164" rx="20" fill="#FFFBFD" stroke="#F0E7F1"/>
+    <circle cx="222" cy="238" r="25" fill="url(#accent)" fill-opacity=".13"/>
+    <path d="M222 218c-2 10-13 15-11 26 1.5 7 7 11 14 11 9 0 15-7 14-15-.7-6-4-10-10-15 1 7-1 10-4 12 1-8-1-14-3-19Z" fill="url(#accent)"/>
+    <text x="264" y="228" fill="#77717D" font-family="Arial, sans-serif" font-size="13" font-weight="600">CURRENT STREAK</text>
+    <text x="264" y="266" fill="#211B2A" font-family="Arial, sans-serif" font-size="32" font-weight="700">7 days</text>
+    <rect x="168" y="290" width="424" height="1" fill="#F0EAF2"/>
+    <text x="190" y="321" fill="#77717D" font-family="Arial, sans-serif" font-size="12" font-weight="600">Your momentum is building</text>
+    <rect x="168" y="374" width="424" height="94" rx="18" fill="#fff" stroke="#F0EAF2"/>
+    <text x="190" y="403" fill="#39333F" font-family="Arial, sans-serif" font-size="13" font-weight="700">THIS WEEK</text>
+    <text x="570" y="403" fill="#8A8490" font-family="Arial, sans-serif" font-size="11" text-anchor="end">7 / 7 DAYS</text>
+    <g fill="url(#accent)">
+      <rect x="190" y="418" width="42" height="8" rx="4"/>
+      <rect x="246" y="418" width="42" height="8" rx="4"/>
+      <rect x="302" y="418" width="42" height="8" rx="4"/>
+      <rect x="358" y="418" width="42" height="8" rx="4"/>
+      <rect x="414" y="418" width="42" height="8" rx="4"/>
+      <rect x="470" y="418" width="42" height="8" rx="4"/>
+      <rect x="526" y="418" width="42" height="8" rx="4"/>
+    </g>
+    <g fill="#8A8490" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">
+      <text x="211" y="449">M</text>
+      <text x="267" y="449">T</text>
+      <text x="323" y="449">W</text>
+      <text x="379" y="449">T</text>
+      <text x="435" y="449">F</text>
+      <text x="491" y="449">S</text>
+      <text x="547" y="449">S</text>
+    </g>
+  </g>
+</svg>
