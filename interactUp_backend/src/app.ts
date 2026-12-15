@@ -14,9 +14,6 @@ app.use(securityMiddleware);
 app.use(corsMiddleware);
 app.use(express.json({ limit: "1mb" }));
 
-app.use("/api/v1", announcementRoutes);
-app.use("/api/v1", memberDataRoutes);
-
 app.get("/api/v1/health", async (_req, res) => {
   await sequelize.query("SELECT 1");
   res.status(200).json({
@@ -25,6 +22,9 @@ app.get("/api/v1/health", async (_req, res) => {
     data: { status: "ok", database: "connected" },
   });
 });
+
+app.use("/api/v1", announcementRoutes);
+app.use("/api/v1", memberDataRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
