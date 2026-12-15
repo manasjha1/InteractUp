@@ -124,72 +124,72 @@ export default function AnnouncementDetailPage() {
       <main className="min-h-screen px-5 pb-20 pt-28 text-black sm:px-8">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <article className="max-w-3xl">
-          <a
-            href="/announcements"
-            className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
-          >
-            <ArrowLeft size={16} aria-hidden="true" />
-            All announcements
-          </a>
+            <a
+              href="/announcements"
+              className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              All announcements
+            </a>
 
-          {authLoading || !user || loading ? (
-            <p role="status" className="mt-10 text-sm text-black/60">
-              {authLoading || !user ? "Checking your account…" : "Loading announcement…"}
-            </p>
-          ) : error ? (
-            <div className="mt-10 rounded-3xl border p-4 md:p-8">
-              <h1 className="m-0 text-2xl font-semibold">Announcement unavailable</h1>
-              <p role="alert" className="mb-0 mt-3 text-sm text-red-700">{error}</p>
-            </div>
-          ) : announcement ? (
-            <div className="mt-8 rounded-[28px] p-6 sm:p-10">
-              <span className="inline-flex rounded-full px-3 py-1 font-mono-nc font-medium text-[10px] uppercase tracking-widest text-red-500">
-                {announcementStatusLabels[announcement.status]}
-              </span>
-              <h1 className="mb-0 mt-5 text-2xl md:text-4xl font-medium tracking-tighter">
-                {announcement.title}
-              </h1>
-              <section className="mt-6" aria-labelledby="announcement-details-title">
-                <h2 id="announcement-details-title" className="m-0 text-sm font-medium capitalize tracking-wide">
-                  Details
-                </h2>
-                <p className="mb-0 mt-2 whitespace-pre-wrap text-base leading-relaxed text-black/70">
-                  {announcement.details}
-                </p>
-              </section>
-              {announcement.softSkillFocus && (
-                <section className="mt-7 rounded-2xl flex-1" aria-labelledby="announcement-focus-title">
-                  <h2 id="announcement-focus-title" className="m-0 text-sm font-medium tracking-wide">
-                    Soft skill focus
+            {authLoading || !user || loading ? (
+              <p role="status" className="mt-10 text-sm text-black/60">
+                {authLoading || !user ? "Checking your account…" : "Loading announcement…"}
+              </p>
+            ) : error ? (
+              <div className="mt-10 rounded-3xl border p-4 md:p-8">
+                <h1 className="m-0 text-2xl font-semibold">Announcement unavailable</h1>
+                <p role="alert" className="mb-0 mt-3 text-sm text-red-700">{error}</p>
+              </div>
+            ) : announcement ? (
+              <div className="mt-8 rounded-[28px] p-6 sm:p-10">
+                <span className="inline-flex rounded-full px-3 py-1 font-mono-nc font-medium text-[10px] uppercase tracking-widest text-red-500">
+                  {announcementStatusLabels[announcement.status]}
+                </span>
+                <h1 className="mb-0 mt-5 text-2xl md:text-4xl font-medium tracking-tighter">
+                  {announcement.title}
+                </h1>
+                <section className="mt-6" aria-labelledby="announcement-details-title">
+                  <h2 id="announcement-details-title" className="m-0 text-sm font-medium capitalize tracking-wide">
+                    Details
                   </h2>
-                  <ul className="mb-0 mt-3 grid grid-cols-1 gap-2 p-0 text-sm leading-relaxed text-black/70">
-                    {getSoftSkillItems(announcement.softSkillFocus).map((skill, index) => (
-                      <li
-                        key={`${skill}-${index}`}
-                        className="flex min-w-0 items-center gap-2 rounded-xl  px-3 py-2 whitespace-nowrap"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="size-1.5 shrink-0 rounded-full bg-[#2d2625]"
-                        />
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mb-0 mt-2 whitespace-pre-wrap text-base leading-relaxed text-black/70">
+                    {announcement.details}
+                  </p>
                 </section>
-              )}
-              {announcement.actionLabel && announcement.actionUrl && (
-                <InkButton
-                  href={announcement.actionUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-black px-6 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#ff5230]"
-                >
-                  {announcement.actionLabel}
-                </InkButton>
-              )}
-            </div>
-          ) : null}
+                {announcement.softSkillFocus && (
+                  <section className="mt-7 rounded-2xl flex-1" aria-labelledby="announcement-focus-title">
+                    <h2 id="announcement-focus-title" className="m-0 text-sm font-medium tracking-wide">
+                      Soft skill focus
+                    </h2>
+                    <ul className="mb-0 mt-3 grid grid-cols-1 gap-2 p-0 text-sm leading-relaxed text-black/70">
+                      {getSoftSkillItems(announcement.softSkillFocus).map((skill, index) => (
+                        <li
+                          key={`${skill}-${index}`}
+                          className="flex min-w-0 items-center gap-2 rounded-xl  px-3 py-2 whitespace-nowrap"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 shrink-0 rounded-full bg-[#2d2625]"
+                          />
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {announcement.actionLabel && announcement.actionUrl && (
+                  <InkButton
+                    href={announcement.actionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-black px-6 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#ff5230]"
+                  >
+                    {announcement.actionLabel}
+                  </InkButton>
+                )}
+              </div>
+            ) : null}
           </article>
           {announcement && !loading && !error && (
             <aside
@@ -220,7 +220,7 @@ export default function AnnouncementDetailPage() {
                     <li key={related.id}>
                       <a
                         href={`/announcements/${encodeURIComponent(related.slug)}`}
-                        className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
+                        className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/2.5 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
                       >
                         <span className="font-mono-nc text-[10px] uppercase tracking-widest text-red-500">
                           {announcementStatusLabels[related.status]}
