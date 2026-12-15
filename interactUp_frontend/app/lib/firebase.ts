@@ -37,7 +37,9 @@ export function getFirebaseStorage() {
   return getStorage(getFirebaseApp());
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
+const API_BASE = (
+  import.meta.env.VITE_API_URL || "https://interactup-k481.onrender.com/api/v1"
+).replace(/\/$/, "");
 
 async function backendRequest<T>(
   path: string,
