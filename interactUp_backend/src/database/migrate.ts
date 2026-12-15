@@ -7,6 +7,7 @@ import { firebaseMemberData } from "./migrations/202612120001-firebase-member-da
 import { userActivities } from "./migrations/202612130001-user-activities.js";
 import { announcementActions } from "./migrations/202612140001-announcement-actions.js";
 import { announcementEventStatus } from "./migrations/202612140002-announcement-event-status.js";
+import { seedAnnouncementsMigration } from "./migrations/202612150001-seed-announcements.js";
 
 const migrator = new Umzug({
   migrations: [
@@ -17,6 +18,7 @@ const migrator = new Umzug({
     userActivities,
     announcementActions,
     announcementEventStatus,
+    seedAnnouncementsMigration,
   ],
   context: sequelize.getQueryInterface(),
   storage: new SequelizeStorage({ sequelize }),
