@@ -23,8 +23,18 @@ const firebaseConfig = {
 };
 
 function getFirebaseApp() {
-  if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
-    throw new Error("Firebase is not configured. Add the VITE_FIREBASE_* values to your environment.");
+  const missing = [
+    ["VITE_FIREBASE_API_KEY", firebaseConfig.apiKey],
+    ["VITE_FIREBASE_PROJECT_ID", firebaseConfig.projectId],
+    ["VITE_FIREBASE_APP_ID", firebaseConfig.appId],
+  ]
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+
+  if (missing.length) {
+    throw new Error(
+      `Firebase is not configured. Missing frontend environment variables: ${missing.join(", ")}`,
+    );
   }
   return getApps().length ? getApp() : initializeApp(firebaseConfig);
 }
