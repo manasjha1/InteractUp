@@ -11,6 +11,7 @@ import {
   announcementStatusLabels,
   type Announcement,
 } from "~/lib/firebase";
+import { AppLink } from "~/components/ui/AppLink";
 
 export function AnnouncementDrawerContent({
   open,
@@ -74,7 +75,7 @@ export function AnnouncementDrawerContent({
               <ul className="m-0 list-none p-0">
                 {announcements.slice(0, 5).map((announcement) => (
                   <li key={announcement.id}>
-                    <a
+                    <AppLink
                       href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                       onClick={() => onOpenChange(false)}
                       className="flex items-start justify-between gap-3 border-b border-black/5 px-1 py-4 text-inherit no-underline transition-colors last:border-b-0 hover:text-[#ff5230] focus-visible:outline focus-visible:outline-[#a574f4]"
@@ -92,7 +93,7 @@ export function AnnouncementDrawerContent({
                         className="mt-0.5 shrink-0 text-[#ff5230]"
                         aria-hidden="true"
                       />
-                    </a>
+                    </AppLink>
                   </li>
                 ))}
               </ul>
@@ -100,14 +101,14 @@ export function AnnouncementDrawerContent({
           </div>
 
           <footer className="mt-auto border-t border-black/10 px-6 py-4">
-            <a
+            <AppLink
               href="/announcements"
               onClick={() => onOpenChange(false)}
               className="flex items-center justify-between text-sm font-semibold text-black no-underline hover:text-[#ff5230]"
             >
               View all announcements
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </AppLink>
           </footer>
         </div>
       </DrawerContent>

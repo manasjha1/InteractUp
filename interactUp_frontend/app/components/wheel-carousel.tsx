@@ -13,6 +13,7 @@ import { ChevronRight } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { InkButton } from './ui/InkButton';
+import { publicAsset } from '~/lib/utils';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -77,7 +78,7 @@ export const defaultCarouselItems: WheelCarouselItem[] = [
   {
     id: 'streak-arena',
     label: 'Streak Arena',
-    image: '/streak-arena-preview.svg',
+    image: publicAsset('streak-arena-preview.svg'),
     category: 'Daily Progress',
     description: 'Turn steady effort into a habit. Track your daily progress and keep your momentum going.',
     href: '/streak-arena',
@@ -86,7 +87,7 @@ export const defaultCarouselItems: WheelCarouselItem[] = [
   {
     id: 'speaker-booth',
     label: 'Speaker Booth',
-    image: '/speaker-booth-preview.svg',
+    image: publicAsset('speaker-booth-preview.svg'),
     category: 'Speaking Practice',
     description: 'Practice a spontaneous prompt, find your delivery flow, and get a little better every time.',
     href: '/booth',
@@ -95,7 +96,7 @@ export const defaultCarouselItems: WheelCarouselItem[] = [
   {
     id: 'circle-match',
     label: 'Circle Match',
-    image: '/circle-match-preview.svg',
+    image: publicAsset('circle-match-preview.svg'),
     category: 'Community',
     description: 'Find supportive people who share your goals, interests, and pace of growth.',
     href: '/circle-match',

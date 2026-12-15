@@ -4,6 +4,7 @@ import type { Route } from "./+types/circle-match";
 import { ArrowLeft, ArrowRight, CircleUserRound, UsersRound } from "lucide-react";
 import { FindCircle } from "../components/circle-match/FindCircle";
 import { Navbar } from "../components/layout/Navbar";
+import { AppLink } from "../components/ui/AppLink";
 import { getCircleMatch, getFirebaseErrorMessage, logUserActivity, saveCircleMatch } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
@@ -110,10 +111,10 @@ export default function CircleMatch() {
       <Navbar />
       <main className="circle-match-page">
         <div className="circle-match-container">
-          <a className="circle-match-back-link" href="/">
+          <AppLink className="circle-match-back-link" href="/">
             <ArrowLeft size={16} aria-hidden="true" />
             <span>Back to InteractUp</span>
-          </a>
+          </AppLink>
 
           <header className="circle-match-heading">
             <div className="circle-match-heading-copy">

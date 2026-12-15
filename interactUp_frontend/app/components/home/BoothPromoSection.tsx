@@ -9,6 +9,8 @@ import {
   ScrollTrigger,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
+import { AppLink } from "~/components/ui/AppLink";
+import { publicAsset } from "~/lib/utils";
 
 export function BoothPromoSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -117,20 +119,20 @@ export function BoothPromoSection() {
           <div data-speed="1.09">
             <div data-booth-visual className="booth-promo-visual">
               <img
-                src="/speaker-booth-preview.svg"
+                src={publicAsset("speaker-booth-preview.svg")}
                 alt="Speaker Booth preview showing a speech prompt, countdown timer, waveform, and performance scorecard"
                 width="760"
                 height="600"
                 loading="lazy"
               />
-              <a
+              <AppLink
                 className="booth-promo-visual-link"
                 href="/booth"
                 data-cursor="Open"
               >
                 Open Speaker Booth
                 <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </AppLink>
             </div>
           </div>
         </div>

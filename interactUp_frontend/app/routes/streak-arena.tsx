@@ -2,6 +2,7 @@ import type { Route } from "./+types/streak-arena";
 import { useEffect, useState } from "react";
 import { ArrowLeft, CalendarDays, Check, Clock3, Copy, ExternalLink, Flame, MousePointer2, Sparkles, WandSparkles } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { AppLink } from "../components/ui/AppLink";
 import { getPracticeSummary, getStreakSummary, type StreakSummary } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
@@ -119,10 +120,10 @@ export default function StreakArena() {
       <Navbar />
       <main className="streak-arena-page">
         <div className="streak-arena-container">
-          <a className="circle-match-back-link" href="/">
+          <AppLink className="circle-match-back-link" href="/">
             <ArrowLeft size={16} aria-hidden="true" />
             Back to InteractUp
-          </a>
+          </AppLink>
 
           <section className="streak-arena-content" aria-labelledby="streak-arena-title">
             <div className="streak-arena-copy">
@@ -136,7 +137,7 @@ export default function StreakArena() {
           <section className="streak-progress-card" aria-label="Your practice progress">
             <div><span className="streak-progress-icon"><Flame size={19} /></span><p>Current streak</p><strong>{user ? `${streak?.currentStreak ?? 0} days` : "—"}</strong></div>
             <div><span className="streak-progress-icon"><CalendarDays size={19} /></span><p>Practice sessions this week</p><strong>{user ? sessionsThisWeek : "—"}</strong></div>
-            <a href={user ? "/booth" : "/login"}>{user ? "Practice today" : "Sign in to track your progress"}<span aria-hidden="true">↗</span></a>
+            <AppLink href={user ? "/booth" : "/login"}>{user ? "Practice today" : "Sign in to track your progress"}<span aria-hidden="true">↗</span></AppLink>
           </section>
 
           <section className="streak-details-grid" aria-label="Your streak details">

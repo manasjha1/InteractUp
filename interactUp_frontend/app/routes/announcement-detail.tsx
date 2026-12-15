@@ -10,6 +10,7 @@ import {
   type Announcement,
 } from "~/lib/firebase";
 import { InkButton } from "~/components/ui/InkButton";
+import { AppLink } from "~/components/ui/AppLink";
 
 function getSoftSkillItems(value: string) {
   return value
@@ -124,13 +125,13 @@ export default function AnnouncementDetailPage() {
       <main className="min-h-screen px-5 pb-20 pt-28 text-black sm:px-8">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <article className="max-w-3xl">
-            <a
+            <AppLink
               href="/announcements"
               className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
             >
               <ArrowLeft size={16} aria-hidden="true" />
               All announcements
-            </a>
+            </AppLink>
 
             {authLoading || !user || loading ? (
               <p role="status" className="mt-10 text-sm text-black/60">
@@ -218,7 +219,7 @@ export default function AnnouncementDetailPage() {
                 <ul className="mt-4 grid list-none gap-3 p-0">
                   {relatedAnnouncements.map((related) => (
                     <li key={related.id}>
-                      <a
+                      <AppLink
                         href={`/announcements/${encodeURIComponent(related.slug)}`}
                         className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/2.5 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
                       >
@@ -231,7 +232,7 @@ export default function AnnouncementDetailPage() {
                         <p className="mb-0 mt-2 line-clamp-2 text-sm leading-relaxed text-black/60">
                           {related.details}
                         </p>
-                      </a>
+                      </AppLink>
                     </li>
                   ))}
                 </ul>

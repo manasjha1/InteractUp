@@ -9,6 +9,7 @@ import {
   ScrollTrigger,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
+import { publicAsset } from "~/lib/utils";
 
 export function StreakArenaPromoSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -111,7 +112,7 @@ export function StreakArenaPromoSection() {
               className="booth-promo-visual streak-arena-promo-visual"
             >
               <img
-                src="/streak-arena-preview.svg"
+                src={publicAsset("streak-arena-preview.svg")}
                 alt="Streak Arena preview showing a seven-day streak and weekly activity"
                 width="760"
                 height="600"

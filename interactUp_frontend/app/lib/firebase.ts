@@ -77,7 +77,7 @@ async function backendRequest<T>(
 
 function verificationActionSettings(email: string) {
   return {
-    url: `${window.location.origin}/login?email=${encodeURIComponent(email)}&verified=1`,
+    url: `${window.location.origin}${import.meta.env.BASE_URL}login?email=${encodeURIComponent(email)}&verified=1`,
   };
 }
 

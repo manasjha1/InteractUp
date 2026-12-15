@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, LayoutDashboard, LogOut, Menu, UserRound, UsersRound, Flame, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import {
   Observer,
   prefersReducedMotion,
@@ -13,6 +13,9 @@ import { BrandLogo } from "~/components/ui/BrandLogo";
 import { AnnouncementNotifications } from "./AnnouncementNotifications";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import { getFirebaseErrorMessage, logout } from "~/lib/firebase";
+import { AppLink } from "~/components/ui/AppLink";
+
+const MotionAppLink = motion.create(AppLink);
 
 export const navigationItems = [
   { label: "How it Works", href: "/how-it-works" },
@@ -35,8 +38,9 @@ export function NavLink({
   instant?: boolean;
   className?: string;
 }) {
+  const location = useLocation();
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (href.startsWith("/#") && window.location.pathname === "/") {
+    if (href.startsWith("/#") && location.pathname === "/") {
       const targetId = href.slice(1);
       const el = document.querySelector<HTMLElement>(targetId);
       if (el) {
@@ -49,14 +53,14 @@ export function NavLink({
   };
 
   return (
-    <a
+    <AppLink
       href={href}
       onClick={handleClick}
       data-cursor="Open"
       className={`transition-colors duration-300 ${className}`}
     >
       {children}
-    </a>
+    </AppLink>
   );
 }
 
@@ -150,18 +154,18 @@ function ProfileButton({
           </div>
 
           <div className="profile-menu-links">
-            <a href="/dashboard" role="menuitem" onClick={onNavigate}>
+            <AppLink href="/dashboard" role="menuitem" onClick={onNavigate}>
               <LayoutDashboard size={17} aria-hidden="true" />Dashboard
-            </a>
-            <a href="/booth" role="menuitem" onClick={onNavigate}>
+            </AppLink>
+            <AppLink href="/booth" role="menuitem" onClick={onNavigate}>
               <BookOpen size={17} aria-hidden="true" />Speaker Booth
-            </a>
-            <a href="/circle-match" role="menuitem" onClick={onNavigate}>
+            </AppLink>
+            <AppLink href="/circle-match" role="menuitem" onClick={onNavigate}>
               <UsersRound size={17} aria-hidden="true" />Circle Match
-            </a>
-            <a href="/streak-arena" role="menuitem" onClick={onNavigate}>
+            </AppLink>
+            <AppLink href="/streak-arena" role="menuitem" onClick={onNavigate}>
               <Flame size={17} aria-hidden="true" />Streak Arena
-            </a>
+            </AppLink>
           </div>
 
           {error && <p className="profile-menu-error" role="alert">{error}</p>}
@@ -244,7 +248,7 @@ export function MobileNavigation({
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {visibleNavigationItems.map((item, index) => (
-              <motion.a
+              <MotionAppLink
                 key={item.href}
                 href={item.href}
                 onClick={(event) => {
@@ -263,7 +267,7 @@ export function MobileNavigation({
                 className="border-b border-white/10 py-3.5 text-[24px] font-semibold uppercase tracking-[-0.04em]"
               >
                 {item.label}
-              </motion.a>
+              </MotionAppLink>
             ))}
             <div className="mt-7 grid grid-cols-2 gap-3">
               {loading ? null : user ? (
@@ -402,7 +406,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
       </div>
 
       <div className="relative hidden h-19 items-center justify-between px-6 lg:flex">
-        <a
+        <AppLink
           href="/"
           aria-label="InteractUp home"
           onClick={() => setMenuOpen(false)}
@@ -410,7 +414,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
           className="pointer-events-auto flex h-16 w-34 items-center justify-center overflow-hidden bg-transparent"
         >
           <Brand />
-        </a>
+        </AppLink>
 
         <nav
           aria-label="Main navigation"
@@ -445,14 +449,14 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
       </div>
 
       <div className="relative flex h-17 items-start justify-between px-4 pt-2.5 lg:hidden">
-        <a
+        <AppLink
           href="/"
           aria-label="InteractUp home"
           onClick={() => setMenuOpen(false)}
           className="pointer-events-auto flex h-14 w-30 items-center justify-center overflow-hidden rounded-b-[20px] bg-transparent shadow-none"
         >
           <Brand compact />
-        </a>
+        </AppLink>
         <div className="pointer-events-auto flex items-center gap-1">
           {!loading && user && <AnnouncementNotifications />}
           <button

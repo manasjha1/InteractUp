@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Dot } from "lucide-react";
 import { useNavigate } from "react-router";
 import { Navbar } from "~/components/layout/Navbar";
+import { AppLink } from "~/components/ui/AppLink";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
   announcementStatusLabels,
@@ -62,13 +63,13 @@ export default function AnnouncementsPage() {
       <Navbar />
       <main className="min-h-screen bg-[#efefed] px-5 pb-20 pt-28 text-black sm:px-8">
         <div className="mx-auto max-w-5xl">
-          <a
+          <AppLink
             href="/"
             className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to InteractUp
-          </a>
+          </AppLink>
           <header className="mb-9 mt-8 max-w-2xl">
             <p className="m-0 font-mono-nc font-medium text-xs uppercase tracking-[0.18em] text-[#eb6f23]">
               InteractUp updates
@@ -95,7 +96,7 @@ export default function AnnouncementsPage() {
           ) : (
             <div className="grid gap-4 grid-cols-1">
               {announcements.map((announcement) => (
-                <a
+                <AppLink
                   key={announcement.id}
                   href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                   className="group rounded-3xl  bg-transparent p-6 text-inherit no-underline transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
@@ -116,7 +117,7 @@ export default function AnnouncementsPage() {
                       aria-hidden="true"
                     />
                   </p>
-                </a>
+                </AppLink>
               ))}
             </div>
           )}

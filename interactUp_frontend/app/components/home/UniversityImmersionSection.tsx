@@ -7,6 +7,7 @@ import {
   SplitText,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
+import { publicAsset } from "~/lib/utils";
 
 export function UniversityImmersionSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -183,7 +184,7 @@ export function UniversityImmersionSection() {
         >
           <img
             className="rounded-xl"
-            src="/university-immersion-workshop.png"
+            src={publicAsset("university-immersion-workshop.png")}
             alt="Students collaborating around a table during a university immersion workshop"
             width="880"
             height="491"

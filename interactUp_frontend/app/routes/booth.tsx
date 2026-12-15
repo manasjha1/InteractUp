@@ -13,6 +13,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { AppLink } from "../components/ui/AppLink";
 import { getFirebaseErrorMessage, logUserActivity, savePracticeSession } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
@@ -357,10 +358,10 @@ export default function Booth() {
       <Navbar simple />
       <main className="booth-page" ref={pageRef}>
         <div className="booth-container">
-          <a className="booth-back-link" href="/">
+          <AppLink className="booth-back-link" href="/">
             <ArrowLeft size={16} aria-hidden="true" />
             Back to InteractUp
-          </a>
+          </AppLink>
 
           <header className="booth-heading">
             <p className="booth-eyebrow">

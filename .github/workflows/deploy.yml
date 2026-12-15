@@ -39,6 +39,10 @@ jobs:
         working-directory: interactUp_frontend
         run: npm run build
 
+      - name: Add GitHub Pages SPA fallback
+        working-directory: interactUp_frontend
+        run: cp build/client/index.html build/client/404.html
+
       - name: Upload frontend build
         uses: actions/upload-pages-artifact@v3
         with:

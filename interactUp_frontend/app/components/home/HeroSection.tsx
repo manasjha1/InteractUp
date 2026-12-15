@@ -10,6 +10,7 @@ import {
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
+import { publicAsset } from "~/lib/utils";
 
 export function HeroSection() {
   const { user, loading } = useFirebaseAuth();
@@ -236,7 +237,7 @@ export function HeroSection() {
       >
         <img
           className="hero-sticker-image"
-          src="/hero-sticker.svg"
+          src={publicAsset("hero-sticker.svg")}
           alt="display-svg"
           draggable={false}
         />
@@ -249,7 +250,7 @@ export function HeroSection() {
       >
         <img
           className="w-60 h-40"
-          src="/hero-bulb.svg"
+          src={publicAsset("hero-bulb.svg")}
           alt=""
           draggable={false}
         />
@@ -260,7 +261,7 @@ export function HeroSection() {
       >
         <img
           className="w-20 h-18 rotate-6"
-          src="/hero-spark.svg"
+          src={publicAsset("hero-spark.svg")}
           alt=""
           draggable={false}
         />
@@ -271,7 +272,7 @@ export function HeroSection() {
       >
         <img
           className="w-20 h-18 rotate-6"
-          src="/hero-spark-orange.svg"
+          src={publicAsset("hero-spark-orange.svg")}
           alt=""
           draggable={false}
         />

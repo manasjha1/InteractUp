@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ExternalLink, Pencil, Plus, X } from "lucide-react";
 import { Navbar } from "~/components/layout/Navbar";
+import { AppLink } from "~/components/ui/AppLink";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
   createAnnouncement,
@@ -139,13 +140,13 @@ export default function AdminAnnouncementsPage() {
       <Navbar />
       <main className="min-h-screen bg-[#efefed] px-5 pb-20 pt-28 text-black sm:px-8">
         <div className="mx-auto max-w-6xl">
-          <a
+          <AppLink
             href="/dashboard"
             className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Dashboard
-          </a>
+          </AppLink>
           <header className="mb-9 mt-8">
             <p className="m-0 font-mono-nc text-xs uppercase tracking-[0.18em] text-[#a574f4]">
               Admin workspace
@@ -169,12 +170,12 @@ export default function AdminAnnouncementsPage() {
               <p className="mb-0 mt-2 text-sm text-black/60">
                 Sign in with an administrator account to manage announcements.
               </p>
-              <a
+              <AppLink
                 href="/login?redirect=%2Fadmin%2Fannouncements"
                 className="mt-5 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-[#ff5230]"
               >
                 Sign in
-              </a>
+              </AppLink>
             </div>
           ) : access === "forbidden" ? (
             <p role="alert" className="rounded-2xl border border-red-200 bg-white p-5 text-sm text-red-700">
@@ -388,13 +389,13 @@ export default function AdminAnnouncementsPage() {
                                   Edit
                                 </button>
                                 {announcement.publicationStatus === "published" && (
-                                  <a
+                                  <AppLink
                                     href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                                     aria-label={`View ${announcement.title}`}
                                     className="grid size-8 place-items-center rounded-full text-black/60 hover:bg-black/5 hover:text-black"
                                   >
                                     <ExternalLink size={15} aria-hidden="true" />
-                                  </a>
+                                  </AppLink>
                                 )}
                               </div>
                             </td>

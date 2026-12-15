@@ -4,6 +4,7 @@ import { InkButton } from "~/components/ui/InkButton";
 import { navigationItems } from "./Navbar";
 import { BrandLogo } from "~/components/ui/BrandLogo";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
+import { AppLink } from "~/components/ui/AppLink";
 
 export function Footer({
   focusMode,
@@ -68,13 +69,13 @@ export function Footer({
                   .filter((item) => item.href !== "/dashboard" || user)
                   .map((item) => (
                     <li key={item.href}>
-                      <a
+                      <AppLink
                         href={item.href}
                         data-cursor="Open"
                         className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
                       >
                         {item.label}
-                      </a>
+                      </AppLink>
                     </li>
                   ))}
               </ul>
@@ -86,41 +87,41 @@ export function Footer({
               </p>
               <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
                 <li>
-                  <a
+                  <AppLink
                     href="/booth"
                     data-cursor="Open"
                     className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
                   >
                     Speaker Booth
-                  </a>
+                  </AppLink>
                 </li>
                 <li>
-                  <a
+                  <AppLink
                     href="/circle-match"
                     data-cursor="Open"
                     className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
                   >
                     Circle Match
-                  </a>
+                  </AppLink>
                 </li>
                 <li>
-                  <a
+                  <AppLink
                     href="/streak-arena"
                     data-cursor="Open"
                     className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
                   >
                     Streak Arena
-                  </a>
+                  </AppLink>
                 </li>
                 {!loading && !user && (
                   <li>
-                    <a
+                    <AppLink
                       href="/login"
                       data-cursor="Open"
                       className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
                     >
                       Log in
-                    </a>
+                    </AppLink>
                   </li>
                 )}
               </ul>

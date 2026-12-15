@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 import { ArrowUpRight } from "lucide-react";
 import { handleInkPointerMove } from "~/lib/gsap";
 import { cn } from "~/lib/utils";
+import { AppLink } from "./AppLink";
 
 type InkVariant = "dark" | "light" | "purple" | "outline";
 
@@ -69,9 +70,11 @@ export function InkButton({
   );
 
   if ("href" in rest && rest.href !== undefined) {
-    const anchorProps = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+    const anchorProps = rest as AnchorHTMLAttributes<HTMLAnchorElement> & {
+      href: string;
+    };
     return (
-      <a
+      <AppLink
         {...anchorProps}
         data-cursor={cursorLabel}
         className={classes}
@@ -91,7 +94,7 @@ export function InkButton({
         }}
       >
         {inner}
-      </a>
+      </AppLink>
     );
   }
 

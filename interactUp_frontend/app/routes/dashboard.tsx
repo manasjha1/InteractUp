@@ -11,6 +11,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { AppLink } from "../components/ui/AppLink";
 import {
   getFirebaseErrorMessage,
   getMemberProfile,
@@ -182,7 +183,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <a className="member-dashboard-featured-action" href="/booth">
+            <AppLink className="member-dashboard-featured-action" href="/booth">
               <span className="member-dashboard-featured-icon">
                 <Mic2 size={20} aria-hidden="true" />
               </span>
@@ -196,7 +197,7 @@ export default function Dashboard() {
                 size={19}
                 aria-hidden="true"
               />
-            </a>
+            </AppLink>
           </section>
 
           {(dashboardError || authError) && (
@@ -267,7 +268,7 @@ export default function Dashboard() {
               <p>Pick a place to keep growing.</p>
             </div>
             <div className="member-dashboard-links">
-              <a className="member-dashboard-link-card" href="/streak-arena">
+              <AppLink className="member-dashboard-link-card" href="/streak-arena">
                 <span className="member-dashboard-link-icon">
                   <Trophy size={19} aria-hidden="true" />
                 </span>
@@ -276,8 +277,8 @@ export default function Dashboard() {
                   <small>Build a steady practice habit</small>
                 </span>
                 <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a className="member-dashboard-link-card" href="/circle-match">
+              </AppLink>
+              <AppLink className="member-dashboard-link-card" href="/circle-match">
                 <span className="member-dashboard-link-icon">
                   <UsersRound size={19} aria-hidden="true" />
                 </span>
@@ -286,9 +287,9 @@ export default function Dashboard() {
                   <small>Find people who share your goals</small>
                 </span>
                 <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+              </AppLink>
               {canManageAnnouncements && (
-                <a
+                <AppLink
                   className="member-dashboard-link-card"
                   href="/admin/announcements"
                 >
@@ -300,7 +301,7 @@ export default function Dashboard() {
                     <small>Share news with your community</small>
                   </span>
                   <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
+                </AppLink>
               )}
             </div>
           </section>

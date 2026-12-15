@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Compass, Flame, Mic2, UsersRound, X } from "lucide-react";
 import { InkButton } from "~/components/ui/InkButton";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
+import { AppLink } from "~/components/ui/AppLink";
 
 const quickSpaces = [
   {
@@ -76,7 +77,7 @@ export function QuickDock() {
 
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {quickSpaces.map(({ label, tag, href, icon: Icon }) => (
-                  <a
+                  <AppLink
                     key={href}
                     href={href}
                     data-cursor="Open"
@@ -99,7 +100,7 @@ export function QuickDock() {
                         className="text-black/50"
                       />
                     </div>
-                  </a>
+                  </AppLink>
                 ))}
               </div>
 

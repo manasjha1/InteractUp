@@ -14,6 +14,7 @@ import {
   TextPlugin,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
+import { publicAsset } from "~/lib/utils";
 
 export function CircleMatchPromoSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -159,25 +160,25 @@ export function CircleMatchPromoSection() {
                     data-cursor="Drag"
                     className="circle-promo-avatar circle-promo-avatar-one"
                   >
-                    <img src="/community-avatars/avatar-1.png" alt="" draggable={false} />
+                    <img src={publicAsset("community-avatars/avatar-1.png")} alt="" draggable={false} />
                   </span>
                   <span
                     data-cursor="Drag"
                     className="circle-promo-avatar circle-promo-avatar-two"
                   >
-                    <img src="/community-avatars/avatar-2.png" alt="" draggable={false} />
+                    <img src={publicAsset("community-avatars/avatar-2.png")} alt="" draggable={false} />
                   </span>
                   <span
                     data-cursor="Drag"
                     className="circle-promo-avatar circle-promo-avatar-three"
                   >
-                    <img src="/community-avatars/avatar-3.png" alt="" draggable={false} />
+                    <img src={publicAsset("community-avatars/avatar-3.png")} alt="" draggable={false} />
                   </span>
                   <span
                     data-cursor="Drag"
                     className="circle-promo-avatar circle-promo-avatar-four"
                   >
-                    <img src="/community-avatars/avatar-4.png" alt="" draggable={false} />
+                    <img src={publicAsset("community-avatars/avatar-4.png")} alt="" draggable={false} />
                   </span>
                   <span className="circle-promo-hub">
                     <CircleUserRound size={21} />
