@@ -11,17 +11,13 @@ export const sequelize = new Sequelize(
     dialect: "mysql",
     logging: false,
 
-    dialectOptions:
-      env.NODE_ENV === "production"
-        ? {
-            ssl: {
-              minVersion: "TLSv1.2",
-              rejectUnauthorized: true,
-            },
-          }
-        : {
-            allowPublicKeyRetrieval: true,
-          },
+    // TiDB Cloud Starter requires TLS for public connections.
+    dialectOptions: {
+      ssl: {
+        minVersion: "TLSv1.2",
+        rejectUnauthorized: true,
+      },
+    },
 
     pool: {
       max: 5,
@@ -38,11 +34,6 @@ export const sequelize = new Sequelize(
 );
 
 export async function connectDatabase(): Promise<void> {
-  try {
-    await sequelize.authenticate();
-    console.info("MySQL-compatible database connected successfully");
-  } catch (error) {
-    console.error("Database connection failed:", error);
-    throw error;
-  }
+  await sequelize.authenticate();
+  console.info("TiDB database connected successfully");
 }
