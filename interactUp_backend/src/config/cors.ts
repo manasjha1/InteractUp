@@ -1,7 +1,13 @@
 import cors from "cors";
 import { env } from "./env.js";
 
-const allowedOrigins = new Set([env.FRONTEND_ORIGIN]);
+const allowedOrigins = new Set([
+  env.FRONTEND_ORIGIN,
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://interactup.in",
+  "https://www.interactup.in",
+]);
 
 export const corsMiddleware = cors({
   origin(origin, callback) {
