@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" fill="none">
+  <rect width="760" height="600" rx="28" fill="#EEE7F9"/>
+  <rect x="48" y="48" width="664" height="504" rx="24" fill="#FCFAFF" stroke="#D8CEE7"/>
+  <text x="78" y="94" fill="#241F27" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">GROW BETTER, TOGETHER</text>
+  <circle cx="674" cy="86" r="18" fill="#A574F4" fill-opacity=".14"/>
+  <path d="M674 75v22M663 86h22M670 78l8 16M678 78l-8 16" stroke="#A574F4" stroke-width="3" stroke-linecap="round"/>
+
+  <g stroke="#A574F4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
+    <path d="M170 220 350 300 530 210"/>
+    <path d="M170 220l180 80 28 150"/>
+    <path d="M530 210 378 530"/>
+    <path d="M170 220l28 310 152-230"/>
+    <path d="M530 210 378 300"/>
+  </g>
+  <circle cx="170" cy="220" r="8" fill="#FF5230"/>
+
+  <g>
+    <circle cx="170" cy="220" r="49" fill="#F2F0FF" stroke="#D8D0EF" stroke-width="4"/>
+    <circle cx="170" cy="205" r="16" fill="#A574F4"/>
+    <path d="M138 252c5-23 19-34 32-34s27 11 32 34" fill="#A574F4"/>
+
+    <circle cx="350" cy="300" r="58" fill="#FFF4EF" stroke="#FFD3C3" stroke-width="4"/>
+    <circle cx="350" cy="281" r="19" fill="#FF5230"/>
+    <path d="M311 353c6-27 21-40 39-40s33 13 39 40" fill="#FF5230"/>
+
+    <circle cx="530" cy="210" r="49" fill="#EDF8F2" stroke="#CBE7D5" stroke-width="4"/>
+    <circle cx="530" cy="195" r="16" fill="#54A66F"/>
+    <path d="M498 242c5-23 19-34 32-34s27 11 32 34" fill="#54A66F"/>
+
+    <circle cx="378" cy="530" r="49" fill="#FFF4F6" stroke="#F1CCD4" stroke-width="4"/>
+    <circle cx="378" cy="515" r="16" fill="#DC6F86"/>
+    <path d="M346 562c5-23 19-34 32-34s27 11 32 34" fill="#DC6F86"/>
+
+    <circle cx="198" cy="530" r="49" fill="#EEF5FF" stroke="#CBDAEF" stroke-width="4"/>
+    <circle cx="198" cy="515" r="16" fill="#648DC3"/>
+    <path d="M166 562c5-23 19-34 32-34s27 11 32 34" fill="#648DC3"/>
+  </g>
+
+  <g>
+    <rect x="78" y="548" width="160" height="38" rx="19" fill="#241F27"/>
+    <text x="158" y="573" text-anchor="middle" fill="white" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Shared goals</text>
+    <rect x="250" y="548" width="176" height="38" rx="19" fill="#241F27"/>
+    <text x="338" y="573" text-anchor="middle" fill="white" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Supportive peers</text>
+    <rect x="438" y="548" width="150" height="38" rx="19" fill="#241F27"/>
+    <text x="513" y="573" text-anchor="middle" fill="white" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Room to grow</text>
+  </g>
+</svg>
